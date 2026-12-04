@@ -77,7 +77,7 @@ function guard(root){
 }
 async function stage(mode,selector){
  await waitReady();const source=document.querySelector(selector||config.root);if(!source)throw Error('找不到已审核正文，不导出空白文件');guard(source);
- if(config.company){await loadScript('assets/js/company-export.js?v=20261111-client-clean',()=>!!window.HubCompanyExport);await loadScript('assets/js/company-brochure.js?v=20261111-client-clean',()=>!!window.HubCompanyBrochure);}
+ if(config.company){await loadScript('assets/js/company-export.js?v=20261111-client-clean',()=>!!window.HubCompanyExport);await loadScript('assets/js/company-brochure.js?v=20261205-owners',()=>!!window.HubCompanyBrochure);}
  const iframe=el('iframe');iframe.title='专用导出排版';iframe.style.cssText='position:absolute;left:-20000px;top:0;border:0;width:1400px;height:1600px;pointer-events:none';document.body.append(iframe);frame=iframe;
  const doc=iframe.contentDocument;doc.open();doc.write('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"></head><body></body></html>');doc.close();const base=doc.createElement('base');base.href=location.href;doc.head.append(base);
  const pending=[];document.querySelectorAll('link[rel="stylesheet"],style').forEach(s=>{if(s.tagName==='LINK'){const c=s.cloneNode(true);c.href=s.href;pending.push(new Promise((r,j)=>{c.onload=r;c.onerror=()=>j(Error('页面样式未加载完成，已停止导出'))}));doc.head.append(c)}else doc.head.append(s.cloneNode(true))});await deadline(Promise.all(pending),'导出样式加载超时，请检查网络');
