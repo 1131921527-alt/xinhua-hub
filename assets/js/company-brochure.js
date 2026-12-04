@@ -224,6 +224,25 @@ const css=`
 function ring(d){let offset=0;const colors=['#173f6d','#ad8b50','#4e7094','#d4bd91','#879db2','#b29a70','#b6c3d0','#cfbea2','#e0d6c3','#6c8197','#c8ad79','#9ba8b5'];const point=(r,p)=>{const a=(p/100*360-90)*Math.PI/180;return `${110+r*Math.cos(a)} ${110+r*Math.sin(a)}`;};return `<svg class="bg-ring" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="投资资产配置占比">${d.allocation.items.map(([label,value],i)=>{const start=offset;offset+=value;const large=value>50?1:0;return `<path data-allocation-pct="${value}" fill="${colors[i%colors.length]}" d="M${point(92,start)} A92 92 0 ${large} 1 ${point(92,offset)} L${point(64,offset)} A64 64 0 ${large} 0 ${point(64,start)} Z"><title>${esc(label)} ${value.toFixed(1)}%</title></path>`;}).join('')}<g font-family="HubExportSans,Microsoft YaHei,sans-serif" text-anchor="middle" fill="#173f6d"><text x="110" y="100" font-size="18">投资资产</text><text x="110" y="132" font-size="25" font-weight="700">${esc(d.metrics.find(m=>m.id==='invested').value)}</text><text x="110" y="153" font-size="16">万亿元</text></g></svg>`;}
 function equityGraphic(o){return KnowledgeTopics.ownershipGraphic(o);}
 function textSegments(root){const result=[];const w=root.ownerDocument.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('svg')||!n.parentElement.getClientRects().length)continue;const t=n.textContent.replace(/\s+/g,'');if(t)result.push(t);}const counts={};for(const t of result)counts[t]=(counts[t]||0)+1;return Object.entries(counts).map(([text,count])=>({text,count}));}
+function cleanClientImage(root,d){
+ root.classList.add('bg-clean-image');
+ const style=root.ownerDocument.createElement('style');style.textContent=`
+ .hxe-document.hxe-company.bg-document.bg-clean-image .bg-page{border:0!important;background:#fff!important;box-shadow:none!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image .bg-header{border-bottom:1px solid #dce5ed!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image :is(.bg-card,.bg-panel,.bg-equity-wrap,.bg-history,.bg-time,.bg-inline,.kt-aggregate){border-radius:0!important;box-shadow:none!important;background:#fff!important;border-color:#dce5ed!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image :is(h2,.bg-inline,.bg-time){border-left:0!important;padding-left:0!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image :is(h3,.bg-value,.bg-time b,.kt-aggregate-value){color:#173f6d!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image .bg-metric{border-top:1px solid #dce5ed!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image :is(.bg-nbv,.bg-step,.kt-rate-year,.bg-capital-arrangement){background:#fff!important;border:1px solid #dce5ed!important;border-radius:0!important;box-shadow:none!important;color:#173f6d!important}
+ .hxe-document.hxe-company.bg-document.bg-clean-image .bg-step b{color:#173f6d!important}
+ `;root.ownerDocument.head.append(style);
+ const own=d.ownership.asOf==='2026-09-30'?'2026年三季报':'2026年中报';
+ const titles=['中央汇金与中国宝武（'+own+'）',d.annualEdition?'经营实力（2025年度）':'经营实力（2026年上半年）',d.annualEdition?'投资布局（2025年度及年末）':'投资布局（2026年上半年）','分红机制与历史表现'];
+ root.querySelectorAll('.bg-page').forEach((p,i)=>{p.querySelector('h1').textContent=titles[i];});
+ root.querySelectorAll('.bg-eyebrow,.bg-period,.kt-source,.kt-kicker,figcaption,.hxe-page-footer,.kt-aggregate-note').forEach(n=>n.remove());
+ root.querySelectorAll('.bg-header h1,.bg-body h2,.bg-body h3,.bg-step b').forEach(n=>{n.textContent=n.textContent.replace(/^[\s\u{1F300}-\u{1FAFF}\u2600-\u27BF]+/u,'').replace(/^\d+\s*[·.、]\s*/,'');});
+ const walker=root.ownerDocument.createTreeWalker(root,4);let node;while(node=walker.nextNode())node.textContent=node.textContent.replace(/截至(?=\d{4}年)/g,'').replace(/原资料列示/g,'');
+}
 function build(stage,mode){
  const {doc,root,clone,companyData:d}=stage;if(!d)throw Error('正式公司数据未加载');const wide=mode==='pptx';root.classList.add('hxe-company','bg-document');if(wide)root.classList.add('bg-ppt');if(d.annualEdition)root.classList.add('bg-annual');if(d.companyUpgrade)root.classList.add('bg-upgraded');
  const node=html=>{const t=doc.createElement('template');t.innerHTML=html;return t.content.firstElementChild;};const clean=n=>{const c=n.cloneNode(true);c.querySelectorAll('.kt-source,.kt-note,figcaption').forEach(x=>x.remove());c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c;};
@@ -253,6 +272,7 @@ function build(stage,mode){
  if(Math.abs(d.allocation.items.reduce((s,x)=>s+x[1],0)-100)>.01)throw Error('资产占比口径不完整');
  for(const n of clone.querySelectorAll('[data-module="logic"] .kt-node,[data-module="logic"] .kt-contract>div'))requireText(p4,n.textContent,'分红机制正文');
  for(const r of (d.companyRates?.rows||d.rates).filter(r=>r.status==='confirmed')){requireText(p4,r.product,'已核验产品');requireText(p4,r.rate+'%','红利实现率');}
+ if(mode==='png'){cleanClientImage(root,d);window.HubContentExport.lastCleanImageText=root.textContent;}
  const expectedTextSegments=textSegments(root);const modules=stage.companyBaseline.modules.map(m=>({id:m.id,title:m.title,passed:true,disposition:m.id==='company-7'?'历史数据保留，原始来源索引按要求不附在图册内':'内容核对通过',pages:m.id==='company-0'?[1,2]:m.id==='identity'||m.id==='ownership'||m.id==='company-0'?[1]:m.id==='operation'||m.id==='company-7'?[2]:m.id==='investment'?[3]:[4]}));
  window.HubContentExport.lastBrochureLayout=pages.map(p=>({page:p.dataset.brochurePage,height:p.getBoundingClientRect().height,scrollHeight:p.scrollHeight,parts:[...p.querySelector('.bg-body').children].map(n=>({class:n.className,height:n.getBoundingClientRect().height,font:doc.defaultView.getComputedStyle(n).fontSize}))}));
  const details=[];for(const p of pages){const box=p.getBoundingClientRect(),content=p.querySelector('.bg-body').getBoundingClientRect();if(p.scrollHeight>box.height+1)throw Error('蓝金介绍页'+p.dataset.brochurePage+'内容超出A4版心（'+p.scrollHeight+'/'+box.height+'），已停止，未缩小字号');for(const n of p.querySelectorAll('*')){if(n.closest('svg'))continue;const r=n.getBoundingClientRect();if(r.width&&r.height&&(r.left<box.left+5||r.right>box.right-5||r.bottom>box.bottom-7))throw Error('蓝金介绍页元素越界：'+n.className+'，页'+p.dataset.brochurePage+'，位置'+JSON.stringify({left:r.left-box.left,right:r.right-box.left,bottom:r.bottom-box.top,width:box.width,height:box.height}));}details.push({footer:'',appendix:false,height:box.height,contentHeight:content.height,contentBottom:Math.max(...[...p.querySelectorAll('.bg-body>*')].map(n=>n.getBoundingClientRect().bottom))-box.top});}
