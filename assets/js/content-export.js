@@ -163,7 +163,7 @@ async function generate(mode,settings={}){
    const pageText=pages[i].innerText,canvas=await render(pages[i],mode);
    if(mode==='png')artifacts.push({name:filename(pages.length>1?String(i+1).padStart(2,'0'):null,'png'),blob:await blobOf(canvas),width:canvas.width,height:canvas.height});
    else if(pdf){if(i)pdf.addPage();const margin=mode==='mobile-pdf'?4:6,w=pdf.internal.pageSize.getWidth(),h=canvas.height/canvas.width*(w-margin*2);if(h>pdf.internal.pageSize.getHeight()-margin*2+0.02)throw Error('PDF排版超出页面，已停止，未缩小文字');pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',margin,margin,w-margin*2,h,undefined,'FAST');}
-   else{const slide=ppt.addSlide();slide.background={color:'FFFFFF'};slide.addImage({data:canvas.toDataURL('image/png'),x:0,y:0,w:13.333333,h:7.5});slide.addNotes(pageText+'\n来源页面：'+location.href.split('#')[0]+'\n视觉型PPTX：正文图像，不是逐元素可编辑版本。');}
+   else{const slide=ppt.addSlide();slide.background={color:'FFFFFF'};slide.addImage({data:canvas.toDataURL('image/png'),x:0,y:0,w:13.333333,h:7.5});slide.addNotes(pageText+'\n来源页面：'+(config.company?'https://1131921527-alt.github.io/xinhua-hub/about-xinhua.html':location.href.split('#')[0])+'\n视觉型PPTX：正文图像，不是逐元素可编辑版本。');}
    canvas.width=1;canvas.height=1;
   }
   if(pdf)artifacts.push({name:filename((mode==='mobile-pdf'?(config.company?'手机阅读版-同A4正式版':'手机阅读版'):'A4正式版')+(config.company?'-可搜索矢量':'-图像型'),'pdf'),blob:pdf.output('blob')});
