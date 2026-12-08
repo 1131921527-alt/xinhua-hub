@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:38:47.807Z",
+  "generatedAt": "2026-12-08T07:18:46.161Z",
   "summary": {
     "totalProducts": 10,
     "allGenerateOk": true,
@@ -21,7 +21,7 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1081129
+        "downloadSize": 1088660
       },
       "mobile": {
         "didGenerate": true,
@@ -75,7 +75,7 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 483137
+        "downloadSize": 1397228
       },
       "mobile": {
         "didGenerate": true,
@@ -129,7 +129,7 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1767897
+        "downloadSize": 1767744
       },
       "mobile": {
         "didGenerate": true,
@@ -165,7 +165,7 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1241411
+        "downloadSize": 1241412
       },
       "mobile": {
         "didGenerate": true,
@@ -183,14 +183,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 866105
+        "downloadSize": 865997
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 779688
+        "downloadSize": 779752
       },
       "consoleErrors": []
     }
