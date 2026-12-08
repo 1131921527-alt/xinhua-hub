@@ -12,6 +12,9 @@
  *   showRate    : 储备期结束后是否展示收益率（false 时显示 "-"）
  *
  * 新增产品：只需在此增加一条 PRODUCT_RULES.xxx，无需改动任何 HTML。
+ *
+ * 注意：早期版本曾预留 "paytermPlusOne" 类型（储备期 = 缴费期 + 1），目前无产品使用，
+ *       已从 resolveReserveYears 中移除，避免误用。如未来真需要再加回并明确标注。
  */
 window.PRODUCT_RULES = {
   // 盈满鑫：储备期 = 交费期（与 products.json 口径一致）；交3年→前3年储备期，第4年起显示收益率
@@ -59,7 +62,6 @@ window.getProductRule = function (key) {
 window.resolveReserveYears = function (rule, paymentYears) {
   if (!rule) return 5;
   if (rule.reserveType === "payterm") return paymentYears;
-  if (rule.reserveType === "paytermPlusOne") return paymentYears + 1;
   if (rule.reserveType === "dynamic") return 0;
   return (typeof rule.reserveYears === "number") ? rule.reserveYears : 5;
 };

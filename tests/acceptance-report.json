@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T04:35:10.504Z",
+  "generatedAt": "2026-12-08T06:38:47.807Z",
   "summary": {
     "totalProducts": 10,
     "allGenerateOk": true,
@@ -21,14 +21,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1441046
+        "downloadSize": 1081129
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 871463
+        "downloadSize": 1083450
       },
       "consoleErrors": []
     },
@@ -39,14 +39,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1542675
+        "downloadSize": 1074167
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 919802
+        "downloadSize": 1075698
       },
       "consoleErrors": []
     },
@@ -57,14 +57,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1754366
+        "downloadSize": 1667943
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 1098431
+        "downloadSize": 1112201
       },
       "consoleErrors": []
     },
@@ -75,14 +75,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1760888
+        "downloadSize": 483137
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 1165391
+        "downloadSize": 1390468
       },
       "consoleErrors": []
     },
@@ -93,14 +93,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1378436
+        "downloadSize": 1353176
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 825044
+        "downloadSize": 824403
       },
       "consoleErrors": []
     },
@@ -111,14 +111,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 2605526
+        "downloadSize": 2404618
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 1644600
+        "downloadSize": 1701632
       },
       "consoleErrors": []
     },
@@ -129,14 +129,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1725165
+        "downloadSize": 1767897
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 1180194
+        "downloadSize": 1142228
       },
       "consoleErrors": []
     },
@@ -147,14 +147,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1853599
+        "downloadSize": 1384562
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 1207049
+        "downloadSize": 1296079
       },
       "consoleErrors": []
     },
@@ -165,14 +165,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1207799
+        "downloadSize": 1241411
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 720512
+        "downloadSize": 738732
       },
       "consoleErrors": []
     },
@@ -183,14 +183,14 @@
         "didGenerate": true,
         "consoleErrorCount": 0,
         "downloadOk": true,
-        "downloadSize": 1426600
+        "downloadSize": 866105
       },
       "mobile": {
         "didGenerate": true,
         "consoleErrorCount": 0,
         "horizontalOverflowPx": 0,
         "downloadOk": true,
-        "downloadSize": 977944
+        "downloadSize": 779688
       },
       "consoleErrors": []
     }

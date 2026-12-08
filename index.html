@@ -1110,7 +1110,7 @@
 <div class="header">
   <div class="header-content">
     <div class="header-note">个人制作，仅供学习</div>
-    <h1>新华保险 · 资料库<span style="font-size:12px;font-weight:400;opacity:0.7;margin-left:6px;">Made by 王铭泽</span></h1>
+    <h1>新华保险 · 资料库<span style="font-size:12px;font-weight:400;opacity:0.55;margin-left:6px;">个人制作 · 仅供学习</span></h1>
     <p>随时查 · 随时发</p>
     <div class="live-clock" id="liveClock"><span class="dot"></span><span id="clockText">--</span></div>
   </div>
@@ -1327,24 +1327,42 @@ function isSafeFile(f) {
   return f.indexOf('files/') === 0;
 }
 
+// 外链白名单：只允许这些域名开头的链接在新窗口打开
+const ALLOWED_EXTERNAL_HOSTS = [
+  'https://1131921527-alt.github.io/',
+  'https://github.com/',
+  'https://docs.qq.com/',
+  'https://view.officeapps.live.com/'
+];
+
 // 统一的卡片点击处理：离开前记住滚动位置 + 校验地址后再跳转
 function handleItemClick(item) {
   if (!item || !item.url) return;
   saveScrollPos();
-  if (item.url === '#') { alert('该功能即将上线，敬请期待！'); return; }
+  if (item.url === '#') { showToast('该功能即将上线，敬请期待！'); return; }
   const isCalc = ['calculator','clause','dividend','card'].includes(item.type);
   const isPage = isCalc || /\.html?$/i.test(item.url);
   const isExternal = /^https?:\/\//i.test(item.url);
+  // 防御性校验：所有跳转地址都必须通过白名单——杜绝 data.json 被污染时的钓鱼跳转
+  // 允许范围：根目录 .html 页面 / files/ 内附件 / 显式白名单外链
+  const isSafeHtml = isPage && !isExternal && !/^[a-z]+:/i.test(item.url) &&
+                     (item.url.indexOf('..') === -1 && item.url.indexOf('\0') === -1);
+  const isSafeFilePath = isSafeFile(item.url);
   if (isPage) {
+    if (!isSafeHtml) { showToast('链接地址无效，请联系管理员'); return; }
     window.location.href = item.url;
   } else if (isExternal) {
+    // 仅放行白名单外链，避免跳转恶意站点
+    if (!ALLOWED_EXTERNAL_HOSTS.some(h => item.url.startsWith(h))) {
+      showToast('外链不在白名单内'); return;
+    }
     window.open(item.url, '_blank');
-  } else if (isSafeFile(item.url)) {
+  } else if (isSafeFilePath) {
     window.open('preview.html?file=' + encodeURIComponent(item.url) +
                 '&title=' + encodeURIComponent(item.name || '') +
                 '&type=' + encodeURIComponent(item.type || ''), '_blank');
   } else {
-    alert('文件地址无效，请联系管理员');
+    showToast('文件地址无效，请联系管理员');
   }
 }
 

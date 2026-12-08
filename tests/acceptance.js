@@ -111,7 +111,15 @@ async function runOne(page, prod, isMobile) {
 
 (async () => {
   const server = await startServer();
-  const browser = await chromium.launch();
+  // 浏览器解析：优先系统自带 Chrome/Edge，避免每次重装 playwright 浏览器（150MB）。
+  // 可用 PW_CHANNEL=msedge 覆盖；都没有时才回退到 playwright 自带 chromium。
+  async function launchBrowser() {
+    const prefer = process.env.PW_CHANNEL || 'chrome';
+    try { return await chromium.launch({ channel: prefer }); }
+    catch (e) { console.warn('[warn] ' + prefer + ' 不可用，回退 chromium 自带内核：' + e.message.split('\n')[0]); }
+    return await chromium.launch();
+  }
+  const browser = await launchBrowser();
   const results = [];
 
   try {
