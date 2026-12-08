@@ -48,3 +48,34 @@ qa/screenshots/*-debug/
 
 # 合同模板已脱敏（姓名/证件号/电话/邮箱/地址/银行账号/保单号全部黑色遮盖，文字层已移除）
 # 原始未脱敏件保存在仓库外的 _非公开_客户合同原件，禁止提交
+
+# ===== 2026-12-08 P1 审计新增 =====
+# 1) 公司内部产品资料：PDF/PPTX/XLSX 原件。GitHub Pages 是公开可访问的，
+#    这类文件一旦进库就等于公开，绝不提交。本地磁盘保留不动。
+files/imports/
+# 2) 产品主数据与导入批次预览：含未公开的费率/分红口径，不进公开仓库。
+data/
+# 3) 未上线原型（2026-10 做到一半，未被 index.html / data.json 引用）：
+#    文件保留在本地磁盘，实体副本另存于
+#    E:\workbuddyFIle\腾讯龙虾的成品\01_新华Hub项目\wip-未上线功能-202610\
+#    要正式上线时，先把对应条目从本文件删除，再 git add。
+channel-product-matrix.html
+calculator-hongxile-anyue.html
+data-import-center.html
+import-batch-review.html
+product-hongyu-anyue.html
+assets/js/channel-product-matrix.js
+assets/js/calculator-hongxile-anyue.js
+assets/js/hongxile-anyue-engine.js
+assets/js/import-center.js
+assets/js/import-review.js
+assets/js/product-hongyu-anyue.js
+assets/css/channel-matrix.css
+assets/css/hongxile-anyue.css
+assets/css/import-review.css
+# 4) 临时文件与备份
+*.bak
+*.bak-*
+outputs/
+qa/_capture.log
+
