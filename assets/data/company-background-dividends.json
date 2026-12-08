@@ -2,13 +2,29 @@
   "schemaVersion": 1,
   "companyUpgrade": true,
   "clientCopy": {
-    "cic": "2007年9月29日成立的国家主权财富基金机构，致力于国家外汇资金多元化投资，在全球开展投资与资产配置。中央汇金为其全资子公司。",
-    "huijin": "中投公司的全资子公司，根据国务院授权，代表国家对重点金融企业履行股东职责；不干预所持股企业日常经营。",
+    "cic": "中投公司是中央汇金的全资母公司；新华保险的主要直接股东为中央汇金和中国宝武。",
+    "huijin": "新华保险第一大股东，根据国务院授权，代表国家对重点金融企业履行股东职责。",
     "definition": "分红实现率反映实际派发红利相对于演示红利的完成情况。",
     "risk": "历史实现率不代表未来分红；分红不保证，可能为零。"
   },
   "verifiedAt": "2026-11-11",
+  "ownershipCopyVerifiedAt": "2026-12-05",
   "sources": {
+    "NCI-STATE-OWNED": {
+      "sourceId": "NCI-OFFICIAL-STATE-OWNED",
+      "name": "新华保险官网：公司性质与主要股东",
+      "url": "https://www.newchinalife.com/spage/cn/newsCenter/54790.html",
+      "date": "2026-12-05核对公司性质与主要股东，不引用该历史页面经营数据",
+      "status": "confirmed"
+    },
+    "Q3-2026-EQUITY": {
+      "sourceId": "NCI-Q3-2026-EQUITY",
+      "name": "新华保险2026年第三季度报告：股东情况",
+      "url": "https://static-cdn.newchinalife.com/ncl/pdf/20261030/ebdb1388-a55e-4157-bcd4-488c7a244800.pdf",
+      "date": "2026-09-30",
+      "location": "PDF第8—9页",
+      "status": "confirmed"
+    },
     "CIC-PROFILE": {
       "sourceId": "CIC-OFFICIAL-PROFILE",
       "name": "中投公司官网：概况",
@@ -68,8 +84,8 @@
     }
   },
   "ownershipPatch": {
-    "asOf": "2026-06-30",
-    "period": "截至2026年6月30日",
+    "asOf": "2026-09-30",
+    "period": "截至2026年9月30日",
     "cic": {
       "name": "中国投资有限责任公司",
       "short": "中投公司",
@@ -84,8 +100,8 @@
       "source": "CIC-HISTORY-2017",
       "location": "印刷第55—56页"
     },
-    "source": "H1-2026",
-    "location": "印刷第56—57页（PDF第57—58页）"
+    "source": "Q3-2026-EQUITY",
+    "location": "2026年第三季度报告，PDF第8—9页；仅更新股东报告期，经营指标保留各自原口径"
   },
   "companyRates": {
     "kind": "现金红利实现率",

@@ -77,7 +77,7 @@ function guard(root){
 }
 async function stage(mode,selector){
  await waitReady();const source=document.querySelector(selector||config.root);if(!source)throw Error('找不到已审核正文，不导出空白文件');guard(source);
- if(config.company){await loadScript('assets/js/company-export.js?v=20261111-client-clean',()=>!!window.HubCompanyExport);await loadScript('assets/js/company-brochure.js?v=20261111-client-clean',()=>!!window.HubCompanyBrochure);}
+ if(config.company){await loadScript('assets/js/company-export.js?v=20261111-client-clean',()=>!!window.HubCompanyExport);await loadScript('assets/js/company-brochure.js?v=20261205-clean-images',()=>!!window.HubCompanyBrochure);}
  const iframe=el('iframe');iframe.title='专用导出排版';iframe.style.cssText='position:absolute;left:-20000px;top:0;border:0;width:1400px;height:1600px;pointer-events:none';document.body.append(iframe);frame=iframe;
  const doc=iframe.contentDocument;doc.open();doc.write('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"></head><body></body></html>');doc.close();const base=doc.createElement('base');base.href=location.href;doc.head.append(base);
  const pending=[];document.querySelectorAll('link[rel="stylesheet"],style').forEach(s=>{if(s.tagName==='LINK'){const c=s.cloneNode(true);c.href=s.href;pending.push(new Promise((r,j)=>{c.onload=r;c.onerror=()=>j(Error('页面样式未加载完成，已停止导出'))}));doc.head.append(c)}else doc.head.append(s.cloneNode(true))});await deadline(Promise.all(pending),'导出样式加载超时，请检查网络');
@@ -163,7 +163,7 @@ async function generate(mode,settings={}){
    const pageText=pages[i].innerText,canvas=await render(pages[i],mode);
    if(mode==='png')artifacts.push({name:filename(pages.length>1?String(i+1).padStart(2,'0'):null,'png'),blob:await blobOf(canvas),width:canvas.width,height:canvas.height});
    else if(pdf){if(i)pdf.addPage();const margin=mode==='mobile-pdf'?4:6,w=pdf.internal.pageSize.getWidth(),h=canvas.height/canvas.width*(w-margin*2);if(h>pdf.internal.pageSize.getHeight()-margin*2+0.02)throw Error('PDF排版超出页面，已停止，未缩小文字');pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',margin,margin,w-margin*2,h,undefined,'FAST');}
-   else{const slide=ppt.addSlide();slide.background={color:'FFFFFF'};slide.addImage({data:canvas.toDataURL('image/png'),x:0,y:0,w:13.333333,h:7.5});slide.addNotes(pageText+'\n来源页面：'+location.href.split('#')[0]+'\n视觉型PPTX：正文图像，不是逐元素可编辑版本。');}
+   else{const slide=ppt.addSlide();slide.background={color:'FFFFFF'};slide.addImage({data:canvas.toDataURL('image/png'),x:0,y:0,w:13.333333,h:7.5});slide.addNotes(pageText+'\n来源页面：'+(config.company?'https://1131921527-alt.github.io/xinhua-hub/about-xinhua.html':location.href.split('#')[0])+'\n视觉型PPTX：正文图像，不是逐元素可编辑版本。');}
    canvas.width=1;canvas.height=1;
   }
   if(pdf)artifacts.push({name:filename((mode==='mobile-pdf'?(config.company?'手机阅读版-同A4正式版':'手机阅读版'):'A4正式版')+(config.company?'-可搜索矢量':'-图像型'),'pdf'),blob:pdf.output('blob')});
