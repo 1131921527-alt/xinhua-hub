@@ -1,0 +1,46 @@
+body{--ink:#153a50;--sea:#256376;--gold:#a27a3c;--line:#d5e1e5;--cloud:#f1f5f6;background:#f4f7f8;color:var(--ink);font-family:"Microsoft YaHei",sans-serif}
+.hub,.sheet{box-sizing:border-box;color:var(--ink);font:16px/1.7 "Microsoft YaHei",sans-serif}
+.hub *,.sheet *{box-sizing:border-box}
+.hub{margin:auto;max-width:1120px;padding:24px}
+.hub a,.hub button,.hub select,.hub input{color:var(--ink);font:inherit;text-decoration:none;padding:10px 15px;background:white;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.hub a:hover,.hub button:hover{background:#e7eff2}
+.hub .mainlink{background:var(--ink);color:white}
+.hub nav,.hub .line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hub nav{margin:18px 0}
+.hub .brand{font-size:24px;font-weight:bold;letter-spacing:1px;margin-right:auto}
+.hub .reports,.sheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub .report{background:white;border:1px solid var(--line);padding:24px;border-radius:14px}
+.hub h2{margin:0 0 8px;font-size:23px}
+.hub p{margin:8px 0 18px;color:#486372}
+.hub .report img{width:76px;height:auto;float:right;margin-left:12px;box-shadow:0 4px 12px #17374320}
+.hub .line{clear:both;padding-top:12px}
+.hub summary{cursor:pointer;padding:10px 0}
+.sheet{margin:20px auto;padding:44px;background:white;max-width:940px;font-size:19px;line-height:1.65}
+.sheet h1{font-size:34px;line-height:1.35;margin:0;padding-bottom:18px;border-bottom:3px solid var(--gold)}
+.sheet h2{font-size:24px;margin:24px 0 12px}
+.sheet p{margin:10px 0}
+.sheet .lead{font-size:22px;color:var(--sea)}
+.sheet .box{background:var(--cloud);padding:18px;margin:10px 0;border-radius:8px}
+.sheet strong{display:block;font-size:30px;color:var(--sea);line-height:1.4}
+.sheet .bar{display:grid;grid-template-columns:minmax(70px,auto) 1fr 80px;align-items:center;gap:12px;margin:14px 0}
+.sheet .bar b{text-align:right}
+.sheet .bar i{background:#e9f0f2;height:16px}
+.sheet .bar u{display:block;background:var(--sea);height:100%}
+.sheet .note{font-size:16px;color:#47616e;border-top:1px solid var(--line);padding-top:14px}
+.sheet .ring{display:flex;align-items:center;justify-content:space-evenly;gap:18px}
+.sheet svg{width:42%;max-width:240px}
+.sheet .pair>div{min-width:0}
+.hub table{border-collapse:collapse;width:100%;text-align:left}
+.hub td,.hub th{padding:10px;border-bottom:1px solid var(--line)}
+.hub .scroll{overflow:auto}
+.hub dialog{border:none;max-width:min(94vw,780px);max-height:90vh}
+.hub dialog img{width:100%;display:block}
+body.home3 .header,body.home3:has(#hub3 .report) .report-library,body.home3 .announce-bar{display:none}
+body.home3 :is(.ap-section,.pd-section,.qa-zone,.training-zone,.bonus-zone,.search-wrap){max-width:1072px;margin:12px auto;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:none}
+body.home3 :is(.qa-btn,.training-btn,.bonus-btn,.ap-btn,.pd-cover){background:var(--ink);color:white}
+body.home3 :is(.qa-zone-title,.training-zone-title,.bonus-zone-title,.qa-zone-desc,.training-zone-desc,.bonus-zone-desc,.ap-title,.pd-title){color:var(--ink)}
+@media(max-width:720px){.hub{padding:14px}.hub .reports,.sheet .pair{grid-template-columns:1fr;gap:8px}.hub .report{padding:16px}.hub .report img{width:54px}.hub .report h2{font-size:20px}.hub a,.hub button{padding:10px;font-size:15px}.sheet{padding:20px;font-size:16px}.sheet h1{font-size:26px}.sheet h2,.sheet .lead{font-size:19px}.sheet .bar{grid-template-columns:auto 1fr 58px;gap:6px;font-size:14px}.sheet .bar.long{grid-template-columns:1fr 60px}.sheet .long i{grid-row:2;grid-column:1/-1}.sheet .ring{flex-wrap:wrap}.sheet svg{width:55%}.sheet strong{font-size:25px}}
+@page{size:A4;margin:0}
+@media print{html,body{margin:0!important;padding:0!important;background:white}body>*:not(#sheets){display:none!important}.sheet{margin:0;width:210mm;height:296.5mm;break-after:page;display:flex;flex-direction:column;justify-content:space-evenly;print-color-adjust:exact}.sheet:last-child{break-after:auto}}
+@media print{.sheet .box{padding:14px;margin:6px 0}.sheet h2{margin:16px 0 8px}.sheet .bar{margin:10px 0}.sheet p{margin:8px 0}}
+@media(max-width:720px){.hub nav,.hub .report .line{display:grid;grid-template-columns:1fr 1fr;text-align:center}.hub nav a:last-child{grid-column:1/-1}}

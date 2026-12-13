@@ -39,7 +39,7 @@ window.KnowledgeTopics = (() => {
     const alias={identity:'profile',ownership:'ownership',operation:'operation',investment:'investment',logic:'dividend',rates:'performance'}[id];
     return `${alias?`<span id="${alias}" class="kt-anchor" aria-hidden="true"></span>`:''}<section class="kt-panel" id="module-${id}" data-module="${id}"><div class="kt-kicker">${escape(number)} / ${escape(m.period)}</div><h2>${escape(m.title)}</h2>${body}${source(d,m.source,m.page)}</section>`;
   }
-  function hero(d) {return `<header class="kt-hero"><div class="kt-kicker" style="color:#b5cef6">新华保险 · 公司介绍</div><h1>新华保险是一家什么样的公司？</h1><p>公司身份 → 股东背景 → 经营与投资 → 实际分红</p>${metrics(d,['assets','premium'])}</header>`;}
+  function hero(d) {return `<header class="kt-hero"><div class="kt-kicker" style="color:#b5cef6">新华保险 · 公司介绍</div><h1>新华保险介绍</h1><p>公司身份 → 股东背景 → 经营与投资 → 实际分红</p>${metrics(d,['assets','premium'])}</header>`;}
   function collectCompanyNotes(host){
     const last=host.lastElementChild;if(!last?.matches('.kt-panel'))return;
     const notes=document.createElement('details');notes.id='company-data-notes';notes.className='kt-professional kt-company-notes';
