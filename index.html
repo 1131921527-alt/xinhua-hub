@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="新华保险资料库 - 随时查 · 随时发 | 公司介绍、产品演算器、出单流程、合同模板、增值服务">
+<meta name="description" content="新华保险资料库 - 随时查 · 随时发 | 公司介绍、产品演算器、出单流程、增值服务">
 <!-- Open Graph / WeChat Share -->
 <meta property="og:title" content="新华保险 · 资料库">
-<meta property="og:description" content="随时查 · 随时发 | 公司介绍、产品演算器、出单流程、合同模板、增值服务">
+<meta property="og:description" content="随时查 · 随时发 | 公司介绍、产品演算器、出单流程、增值服务">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://1131921527-alt.github.io">
 <link rel="dns-prefetch" href="https://1131921527-alt.github.io">
@@ -1422,10 +1422,12 @@ async function loadData() {
   }
   feedback(false);
   try {
-    const res = await fetch('data.json', {signal:request.signal,cache:'no-cache'});
+    const res = await fetch('data.json?v=20261225-1', {signal:request.signal,cache:'no-cache'});
     if (!res.ok) throw Error('catalog');
     const data = await res.json();
     if (!Array.isArray(data?.categories) || !data.categories.some(c=>c.id==='product-calculators' && c.items?.length)) throw Error('catalog');
+    // 对旧目录缓存同样应用暂停规则，搜索和两个资料视图共用同一份数据。
+    data.categories = data.categories.filter(c => c.id !== 'contracts');
     DATA = data;
     renderTabs();
     renderContent();

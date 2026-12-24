@@ -401,6 +401,7 @@
 
   // 安全校验：file 参数必须落在 files/ 目录内
   function isSafeFile(f) {
+    if (typeof f === 'string' && f.startsWith('files/合同模板/')) return false;
     // URLSearchParams 已解码一次。只接受站内原始相对路径，不接受重复编码的路径。
     if (typeof f !== 'string' || !f.startsWith('files/') || /[\\#?\x00-\x1f\x7f]|%[0-9a-f]{2}/i.test(f)) return false;
     if (f.split('/').some(part => !part || part === '.' || part === '..')) return false;
@@ -502,7 +503,9 @@
     noPreview.style.display = 'block';
     document.getElementById('title').textContent = '资料预览';
     typeIcon.textContent = '';
-    typeMsg.textContent = file ? '此链接不可用，请从资料库重新选择。' : '请先选择要查看的资料。';
+    typeMsg.textContent = file.startsWith('files/合同模板/')
+      ? '该资料已暂停提供，请返回资料库。'
+      : file ? '此链接不可用，请从资料库重新选择。' : '请先选择要查看的资料。';
     dlBtn.href = 'index.html#library';
     dlBtn.removeAttribute('download');
     dlBtn.textContent = '返回资料库';
