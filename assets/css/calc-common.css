@@ -17,6 +17,16 @@
   min-height: 100vh;
   padding-bottom: calc(80px + var(--safe-bottom));
 }
+/* The two-layout template's native save button predates stale-output checks.
+   Do not expose it until the reviewed exporter has mounted. */
+body:not(.legacy-export-mounted) .dl-bar .export-style-picker + .btn-dl {
+  display: none !important;
+}
+body:not(.legacy-export-mounted) .dl-bar .export-style-picker::after {
+  content: "保存功能尚未就绪，若长时间未显示请刷新。";
+  font: 14px/1.5 sans-serif;
+  color: #6a4c24;
+}
 
 /* ---------- 输入区 ---------- */
 .calc-form { padding: var(--space-5) var(--page-x); }

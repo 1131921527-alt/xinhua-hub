@@ -2,6 +2,42 @@
 (function(){
   'use strict';
 
+  // This legacy two-layout page loads the form before its deferred UI.
+  // Keep the inline save action unavailable until both its view and its data are ready.
+  if (location.pathname.endsWith('/calculator-yingmanxin.html')) {
+    const selector = '.dl-bar .btn-dl';
+    function pause(message) {
+      const save = document.querySelector(selector);
+      if (save) save.disabled = true;
+      const label = document.querySelector('.dl-bar .tip');
+      if (label) label.textContent = message;
+      return save && label;
+    }
+    const waiting = '正在加载演示和下载组件…';
+    const unavailable = '资料或导出组件加载失败，请联网后刷新重试。';
+    let failed = false;
+    const observer = new MutationObserver(() => {
+      if (window.legacyPlanMounted || pause(failed ? unavailable : waiting)) observer.disconnect();
+    });
+    observer.observe(document.documentElement,{subtree:true,childList:true});
+    document.addEventListener('click', e => {
+      if (e.target.closest(selector) && !(window.legacyPlanMounted && window.PlanView?.ready())) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!window.legacyPlanMounted) pause(failed ? unavailable : waiting);
+      }
+    },true);
+    window.addEventListener('error', e => {
+      if (e.target?.matches?.('script[src*="calculator-theme.js"],script[src*="html2canvas.min.js"]')) {
+        failed = true;
+        pause(unavailable);
+      }
+    },true);
+    window.addEventListener('unhandledrejection', () => {
+      if (!window.currentParams && !document.querySelector('#resultBody tr td')) pause(unavailable);
+    });
+  }
+
   // ─── 产品映射表 ───
   // params: 该测算器需要从输入中识别的参数
   //   term      交费期限（趸交/N年交）→ 对应 id=term 的 select
@@ -1064,6 +1100,7 @@
 
   // ========== Part 5: 60岁后显示频率过滤 ==========
   window.filterRowsByAge = function(mode) {
+    if (window.PlanView) return window.PlanView.filter(mode);
     var tbody = document.getElementById('resultBody');
     if (!tbody) return;
 
@@ -1120,7 +1157,7 @@
 
   window.setDownloadFilter = function() {
     var origMode = window.getDisplayMode();
-    window.filterRowsByAge('5y60');
+    window.filterRowsByAge(origMode);
     return function() {
       window.filterRowsByAge(origMode);
     };

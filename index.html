@@ -3,10 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="./favicon.ico">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/dividend-report-card.css?v=20261130">
-<script src="assets/js/dividend-report-card.js?v=20261130" defer></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
@@ -1095,86 +1093,40 @@
   @media (max-width: 360px) { .qa-grid { grid-template-columns: 1fr; } }
 
 </style>
+<link rel="stylesheet" href="assets/css/hub3.css?v=2412a">
+<link rel="stylesheet" href="assets/css/desk.css?v=hub-1224f">
 </head>
 <body class="home3">
-<link rel="stylesheet" href="assets/css/hub3.css">
-<header class="hub" id="hub3"></header>
-<script defer src="assets/js/hub3.js?v=b985a55"></script>
-
-<noscript>
-  <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10000;text-align:center;">
-    <div>
-      <div style="font-size:44px;margin-bottom:10px;">⚠️</div>
-      <p style="font-size:16px;color:#1E293B;font-weight:600;">请开启浏览器 JavaScript</p>
-      <p style="font-size:13px;color:#64748B;margin-top:6px;">新华保险资料库需要 JavaScript 才能正常运行</p>
-    </div>
+<header class="hub" id="hub3">
+  <div class="mast">
+    <div class="brand-row"><h1>新华<span>Hub</span></h1><small>银保资料与工具</small></div>
+    <form class="quick" role="search"><input id="lookup3" type="search" placeholder="搜索产品、条款和资料" aria-label="全站资料搜索" autocomplete="off" aria-controls="match-list"><button>搜索</button></form>
+    <div id="match-list" class="matches" aria-live="polite"></div>
   </div>
-</noscript>
-
-<div class="header">
-  <div class="header-content">
-    <div class="header-note">个人制作，仅供学习</div>
-    <h1>新华保险 · 资料库<span style="font-size:12px;font-weight:400;opacity:0.55;margin-left:6px;">个人制作 · 仅供学习</span></h1>
-    <p>随时查 · 随时发</p>
-    <div class="live-clock" id="liveClock"><span class="dot"></span><span id="clockText">--</span></div>
+  <nav aria-label="快捷入口">
+    <a href="#plans">产品测算</a><a href="#library">资料下载</a><a href="dividend.html">红利查询</a>
+    <a href="#boc">中国银行</a><a href="#cmb">招商银行</a><a href="#trainingZone">业务工具</a>
+  </nav>
+  <div class="reports">
+    <article class="report">
+      <a class="report-art" href="files/reports/xinhua-company-introduction-2026.pdf?v=1214" target="_blank" rel="noopener" aria-label="预览公司介绍 PDF"><img src="assets/images/hub3-company.png" width="360" height="509" alt=""></a>
+      <div class="report-text"><span>公司概览　/　4 页 PDF</span><h2 id="companyReportTitle">新华保险公司介绍</h2><p>股东背景、经营规模与投资布局</p></div>
+      <div class="line"><a class="mainlink" href="reader.html">在线阅读</a><a id="companyReportDownload" href="files/reports/xinhua-company-introduction-2026.pdf?v=1214" download="新华保险公司介绍.pdf">下载 PDF</a><a href="reader.html#images">高清图片</a><button data-copy="0">复制介绍</button></div>
+    </article>
+    <article class="report">
+      <a class="report-art" href="files/reports/新华保险分红专题汇报.png" target="_blank" rel="noopener" aria-label="查看分红专题长图，可长按保存"><img src="assets/images/dividend-topic.png" width="360" height="640" alt=""></a>
+      <div class="report-text"><span>专题 PDF　/　3 页</span><h2 id="dividendReportTitle">新华保险分红实力报告</h2><p>原专题沿用旧样本，同业比较待核。请按官网逐款核对。</p></div>
+      <div class="line"><a class="mainlink" href="reader.html?topic=dividend">在线阅读</a><a id="dividendReportDownload" href="files/reports/新华保险分红专题汇报.pdf" download="新华保险分红专题汇报.pdf">下载 PDF</a><a href="files/reports/新华保险分红专题汇报.png" download="新华保险分红专题汇报.png">下载高清图片</a><button data-copy="1">复制介绍</button></div>
+    </article>
   </div>
-</div>
+  <p id="save3" hidden>微信内如无法下载，请点右上角“…”在浏览器打开。点分红报告封面可长按保存原图。</p>
+  <div id="channel-panels"></div>
+</header>
+<noscript>请启用 JavaScript 使用搜索和测算，报告仍可直接预览或下载。</noscript>
+<script defer src="assets/js/hub3.js?v=hub-1224f"></script>
 
-<section class="report-library" aria-label="新华保险核心报告">
-<article class="report-feature" aria-labelledby="dividendReportTitle">
-  <div class="report-feature-layout">
-    <a class="report-cover" href="files/reports/新华保险分红专题汇报.png" target="_blank" rel="noopener" aria-label="查看高清图片：新华保险分红专题汇报">
-      <img src="assets/images/dividend-topic.png" width="360" height="640" alt="新华保险分红专题汇报第一页封面" fetchpriority="high">
-    </a>
-    <div class="report-feature-body">
-      <div class="report-eyebrow">客户汇报 · 高清资料</div>
-      <h2 id="dividendReportTitle">新华保险分红专题汇报</h2>
-      <p class="report-subtitle">历史分红表现 · 世家系列产品 · 投资实力</p>
-      <p class="report-description">3页专题汇报，涵盖分红规定、投资实力与历史表现。</p>
-      <div class="report-actions">
-        <a class="report-download" id="dividendReportDownload" href="files/reports/新华保险分红专题汇报.pdf" download="新华保险分红专题汇报.pdf" aria-describedby="reportSaveHelp">下载高清PDF</a>
-        <a class="report-preview" href="files/reports/新华保险分红专题汇报.pdf" target="_blank" rel="noopener">在线预览</a>
-        <a class="report-download" href="files/reports/新华保险分红专题汇报.png" download="新华保险分红专题汇报.png">下载高清图片</a>
-      </div>
-    </div>
-  </div>
-</article>
-<article class="report-feature" aria-labelledby="companyReportTitle">
-  <div class="report-feature-layout">
-    <a class="report-cover" href="files/reports/xinhua-company-introduction-2026.pdf?v=1214" target="_blank" rel="noopener" aria-label="在线预览新华保险公司介绍">
-      <img src="assets/images/hub3-company.png" width="720" height="1018" alt="新华保险公司介绍第一页封面" fetchpriority="high">
-    </a>
-    <div class="report-feature-body">
-      <div class="report-eyebrow">认识新华 · 高清资料</div>
-      <h2 id="companyReportTitle">新华保险公司介绍</h2>
-      <p class="report-subtitle">中央汇金 · 中国宝武 · 国有控股上市寿险</p>
-      <p class="report-description">4页A4图文介绍，了解两大主要股东、经营规模与长期资金管理。</p>
-      <div class="report-actions">
-        <a class="report-download" id="companyReportDownload" href="files/reports/xinhua-company-introduction-2026.pdf?v=1214" download="新华保险介绍.pdf" aria-describedby="reportSaveHelp">下载高清PDF</a>
-        <a class="report-preview" href="files/reports/xinhua-company-introduction-2026.pdf?v=1214" target="_blank" rel="noopener">在线预览</a>
-      </div>
-    </div>
-  </div>
-</article>
-<p class="report-save-help" id="reportSaveHelp">手机可通过PDF预览或浏览器菜单保存、分享；微信内如无法下载，请点右上角“…”选择在浏览器打开。</p>
-</section>
+<details class="ap-section"><summary>按投保信息快速生成计划书</summary>
 
-<div class="announce-bar">
-  <div class="announce-inner">
-    <span class="tag">📢 业务提醒</span>
-    <span class="item">保单贷款利率 <strong>4.25%</strong></span>
-    <span class="item">单张保单贷款上限 <strong>50万</strong></span>
-    <span class="item">贷款最长周期 <strong>6个月</strong></span>
-    <span class="item">累计生息账户利率 <strong>2.5%</strong></span>
-    <a href="dividend.html" style="text-decoration:none;">
-      <span class="item" style="color:#fff;font-weight:800;background:rgba(59,130,246,.12);padding:2px 10px;border-radius:6px;cursor:pointer;">📈 2026.7.21 更新2025年分红产品实现率</span>
-    </a>
-  </div>
-</div>
-
-<!-- 智能计划书快捷生成 -->
-<div class="ap-section">
-  <div class="ap-title">⚡ 智能计划书快捷生成</div>
   <div class="ap-input-row">
     <input type="text" id="aiPlannerInput" placeholder="输入示例：宏御 30岁 女 20×3" autocomplete="off">
     <button class="ap-btn" id="aiPlannerBtn">立即生成</button>
@@ -1190,7 +1142,7 @@
     <span class="ap-example">华彩 35岁 女 50万 5年交</span>
   </div>
   <div class="ap-error" id="apError"></div>
-</div>
+</details>
 
 <!-- 确认弹窗 -->
 <div class="ap-modal-overlay" id="aiPlannerModal">
@@ -1215,53 +1167,20 @@
 </div>
 
 <!-- 产品直达（V3.0→V6.0：改为从 data.json 动态渲染，单一来源） -->
-<div class="pd-section">
-  <div class="pd-title">🧮 产品在线测算</div>
-  <div class="pd-subtitle">各产品结构与适用场景不同，按客户需求分别测算，不作简单高低比较。</div>
+<div class="pd-section" id="plans">
+  <div class="pd-title">产品测算</div>
+  <div class="pd-subtitle">点选产品进入测算，请先核对保单版本。</div>
   <div class="pd-grid" id="pdGrid">
     <div style="grid-column:1/-1;text-align:center;padding:20px;color:#94A3B8;font-size:13px;">加载中…</div>
   </div>
 </div>
 
-<!-- 销售问答快捷入口 -->
-<div class="qa-zone">
-<div class="qa-zone-title">💬 常见问题知识库</div>
-<div class="qa-zone-desc">产品说明 · 分红解读 · 养老传承 · 常见问题</div>
-  <div class="qa-grid">
-<a class="qa-btn" href="sales-qa.html">🎯 常见问题说明<span>产品知识库 · 问答 · 合规说明</span></a>
-<a class="qa-btn" href="sales-qa-yiyi.html">💡 常见问题<span>重点问题与规则说明</span></a>
-  </div>
-</div>
-
-<!-- 知识资料专区 -->
-<div class="training-zone" id="trainingZone">
-<div class="training-zone-title">🎓 知识资料库</div>
-  <div class="training-zone-desc">养老问答 · 在售产品总览 · 投资实力 · 知识卡</div>
-  <div class="training-grid">
-    <a class="training-btn" href="sales-qa-yanglao.html">🏡 养老规划问答<span>养老客户沟通要点</span></a>
-    <a class="training-btn" href="files/公司介绍/2604新华在售产品培训.html">🏫 在售产品总览<span>现行产品形态与规则</span></a>
-    <a class="training-btn" href="files/公司介绍/新华保险投资实力介绍（新华资管）.html">📊 投资实力与资产配置<span>新华资管长期投资能力</span></a>
-    <a class="training-btn" href="insurance-knowledge-card.html">🃏 保险知识卡<span>利率与分红政策图解</span></a>
-  </div>
-</div>
-
-<!-- 红利实现率专区入口（消除孤立页） -->
-<div class="bonus-zone">
-  <div class="bonus-zone-title">📚 分红资料库</div>
-<div class="bonus-zone-desc">官方查询、年度披露与详细说明</div>
-  <div class="bonus-grid">
-    <a class="bonus-btn" href="dividend.html">🔍 官方查询台<span>同步官网公开信息披露</span></a>
-    <a class="bonus-btn" href="hongli-realization.html">📖 详细说明<span>概念科普/市场背景/FAQ</span></a>
-  </div>
-</div>
-
-<div class="search-wrap">
-  <div class="search-box">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input type="text" id="search" placeholder="搜索资料名称…">
-  </div>
-</div>
-
+<details class="pd-section" id="historySection" hidden><summary>历史版本 · 老保单查询</summary><div class="pd-grid" id="pdGridHistory"></div></details>
+<section id="trainingZone" class="tool-row">
+<h2>业务工具</h2>
+<div><a href="sales-qa.html">常见问题</a><a href="sales-qa-yanglao.html">养老规划</a><a href="insurance-knowledge-card.html">保险知识卡</a><a href="hongli-realization.html">分红解读</a><a href="reader.html?topic=dividend">五年分红对照</a><a href="training.html">知识资料库</a></div>
+</section>
+<section id="library"><h2>资料下载</h2><p>按类别查找，点开文件可预览或保存。</p></section>
 <div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
 
 <div class="content" id="content">
@@ -1274,12 +1193,6 @@
 
 <div class="no-results" id="noResults">
   没有找到相关资料
-</div>
-
-<!-- 历史产品入口：移至页面最下方，供老客户保单检视，日常销售不优先展示 -->
-<div class="pd-section" id="historySection" style="display:none;padding-top:16px;border-top:1px solid var(--border);">
-  <div class="pd-title" style="font-size:13px;color:var(--text-secondary);">📦 历史产品演示（老客户保单检视）</div>
-  <div class="pd-grid" id="pdGridHistory"></div>
 </div>
 
 <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -1296,18 +1209,18 @@
 </div>
 
 <div class="footer">
-  <div class="footer-item active" onclick="showAll()">
+  <button class="footer-item active" onclick="showAll()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-    <span>全部</span>
-  </div>
-  <div class="footer-item" onclick="document.getElementById('search').focus()">
+    <span>首页</span>
+  </button>
+  <button class="footer-item" onclick="document.getElementById('lookup3').focus();window.scrollTo(0,0)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
     <span>搜索</span>
-  </div>
-  <div class="footer-item" onclick="shareSite()">
+  </button>
+  <button class="footer-item" onclick="shareSite()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
     <span>分享</span>
-  </div>
+  </button>
 </div>
 
 <div class="disclaimer">
@@ -1498,6 +1411,7 @@ async function loadData() {
     renderTabs();
     renderContent();
     renderProductCards();
+    window.dispatchEvent(new Event('hub-ready'));
   } catch (e) {
     clearTimeout(timeoutId);
     content.innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><p>数据加载失败，请刷新重试</p></div>';
@@ -1505,102 +1419,39 @@ async function loadData() {
 }
 
 // ===== 产品卡动态渲染（从 data.json 读取，单一来源） =====
-const PD_COVER_MAP = {
-  'calculator-hongan.html': 'assets/preview/hongan-card.jpg',
-  'calculator-hongyu.html': 'assets/preview/hongyu-card.jpg',
-  'calculator-hongyuan.html': 'assets/preview/hongyuan-card.jpg',
-  'calculator-hongda.html': 'assets/preview/hongda-card.svg',
-  'calculator-yingmanxin.html': 'assets/preview/yingmanxin-card.jpg',
-  'calculator-hengxiang.html': 'assets/preview/hengxiang-card.jpg'
-};
-const PD_TAG_MAP = {
-  'calculator-hongan.html': [['终身寿',''],['分红型','hl']],
-  'calculator-hongyu.html': [['终身寿',''],['分红型','hl']],
-  'calculator-hongyuan.html': [['养老金',''],['分红型','hl']],
-  'calculator-yingmanxin.html': [['两全险',''],['交3保6/8','hl']],
-  'calculator-hongxilai.html': [['两全险',''],['分红型','hl']],
-  'calculator-fusheng.html': [['终身寿',''],['添翼版','hl']],
-  'calculator-hongkun.html': [['养老险',''],['年金','']],
-  'calculator-hongtai.html': [['终身寿',''],['分红型','hl']],
-  'calculator-huacai.html': [['年金险',''],['分红型','hl']],
-  'calculator-hengxiang.html': [['年金险',''],['关爱金','']],
-  'calculator-hongda.html': [['年金险',''],['分红型','hl']]
-};
 function renderProductCards() {
-  if (!DATA || !DATA.categories) return;
-  const mainCat = DATA.categories.find(c => c.id === 'product-calculators');
-  const histCat = DATA.categories.find(c => c.id === 'product-history');
-  const arrowSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>';
-  
-  // 主流产品
-  const pdGrid = document.getElementById('pdGrid');
-  if (pdGrid && mainCat) {
-    let html = '';
-    mainCat.items.forEach(item => {
-      const url = item.url || '';
-      const cover = PD_COVER_MAP[url];
-      const tags = PD_TAG_MAP[url] || [];
-      const shortName = item.name.replace(/（.*$/,'').replace(/在线演示/,'').replace(/终身寿险/,'').replace(/养老年金/,'').replace(/两全保险/,'').trim() || item.name;
-      html += `<a class="pd-card" href="${escapeAttr(url)}">`;
-      if (cover) {
-        html += `<div class="pd-cover"><img src="${escapeAttr(cover)}" alt="${escapeAttr(shortName)}" loading="lazy"></div>`;
-      } else {
-        html += `<div class="pd-cover"><span class="pd-cover-placeholder">🧮</span></div>`;
-      }
-      html += `<div class="pd-name">${escapeHtml(shortName)}</div>`;
-      if (tags.length) {
-        html += '<div class="pd-tags">';
-        tags.forEach(t => { html += `<span class="pd-tag ${t[1]}">${escapeHtml(t[0])}</span>`; });
-        html += '</div>';
-      }
-      html += `<div class="pd-btn">进入测算 ${arrowSvg}</div>`;
-      html += '</a>';
-    });
-    pdGrid.innerHTML = html;
+  for (const [catId,grid] of [['product-calculators','pdGrid'],['product-history','pdGridHistory']]){
+    const items=DATA.categories.find(c=>c.id===catId)?.items||[];
+    const target=document.getElementById(grid);
+    target.replaceChildren();
+    for (const item of items){
+      if(!/^calculator-[a-z0-9-]+\.html$/.test(item.url))continue;
+      const link=document.createElement('a');
+      link.href=item.url;
+      link.className='pd-card';
+      const title=document.createElement('span');
+      title.className='pd-name';
+      title.textContent=item.name.replace('（分红型）','').replace('在线演示','').replace('终身寿险','').replace('两全保险','').replace('养老年金','').replace('年金保险','');
+      link.setAttribute('aria-label',item.name);
+      link.append(title);
+      target.append(link);
+    }
+    if(grid==='pdGridHistory')document.getElementById('historySection').hidden=!items.length;
   }
-  
-  // 历史产品
-  const histGrid = document.getElementById('pdGridHistory');
-  const histSection = document.getElementById('historySection');
-  if (histGrid && histCat && histSection) {
-    let hhtml = '';
-    histCat.items.forEach(item => {
-      const url = item.url || '';
-      const cover = PD_COVER_MAP[url];
-      const tags = PD_TAG_MAP[url] || [];
-      const shortName = item.name.replace(/（.*$/,'').replace(/在线演示/,'').replace(/终身寿险/,'').replace(/养老年金/,'').replace(/两全保险/,'').trim() || item.name;
-      hhtml += `<a class="pd-card" href="${escapeAttr(url)}" style="padding:10px;">`;
-      if (cover) {
-        hhtml += `<div class="pd-cover"><img src="${escapeAttr(cover)}" alt="${escapeAttr(shortName)}" loading="lazy"></div>`;
-      } else {
-        hhtml += `<div class="pd-cover"><span class="pd-cover-placeholder">📦</span></div>`;
-      }
-      hhtml += `<div class="pd-name" style="font-size:13px;">${escapeHtml(shortName)}</div>`;
-      if (tags.length) {
-        hhtml += '<div class="pd-tags">';
-        tags.forEach(t => { hhtml += `<span class="pd-tag ${t[1]}">${escapeHtml(t[0])}</span>`; });
-        hhtml += '</div>';
-      }
-      hhtml += '</a>';
-    });
-    histGrid.innerHTML = hhtml;
-    histSection.style.display = 'block';
-  }
-  
-  // 历史产品分类在"全部"列表中不再重复显示（已加入 HIDDEN_IN_ALL）
 }
 
 function renderTabs() {
   const tabs = document.getElementById('tabs');
   tabs.innerHTML = '';
-  const allTab = document.createElement('div');
+  const allTab = document.createElement('button');
   allTab.className = 'tab active';
   allTab.dataset.cat = 'all';
   allTab.textContent = '全部';
   allTab.addEventListener('click', function() { selectCategory('all'); });
   tabs.appendChild(allTab);
   DATA.categories.forEach(function(cat) {
-    const tab = document.createElement('div');
+    if(['company-intro','product-calculators','product-history','sales-qa','bonusrate'].includes(cat.id))return;
+    const tab = document.createElement('button');
     tab.className = 'tab';
     tab.dataset.cat = cat.id;
     tab.innerHTML = catIcon(cat.id);
@@ -1638,7 +1489,8 @@ function selectCategory(catId) {
     t.classList.toggle('active', t.dataset.cat === catId);
   });
   renderContent();
-  document.getElementById('search').value = '';
+  document.getElementById('lookup3').value = '';
+  document.getElementById('match-list').replaceChildren();
   document.getElementById('noResults').style.display = 'none';
   document.querySelectorAll('.footer-item').forEach(f => f.classList.remove('active'));
   if (catId === 'all') document.querySelectorAll('.footer-item')[0].classList.add('active');
@@ -1668,7 +1520,7 @@ function renderContent(query) {
   let totalItems = 0;
 
   // 首页「全部」视图下，已在顶部静态区域展示的分类不再重复列出，避免重复入口
-  const HIDDEN_IN_ALL = ['company-intro','product-calculators','product-history','sales-qa','training','bonusrate'];
+  const HIDDEN_IN_ALL = ['company-intro','product-calculators','product-history','sales-qa','bonusrate'];
 
   // VIP Benefits System overview (only for vip-service category)
   if (activeCategory === 'vip-service' && !query) {
@@ -1691,8 +1543,8 @@ function renderContent(query) {
     
     totalItems += items.length;
     
-    html += `<div class="category-section">`;
-    html += `<div class="category-title">${catIcon(cat.id)} ${cat.name} <span class="count">${items.length}</span></div>`;
+    html += `<details class="category-section" ${activeCategory==="all"?"":"open"}>`;
+    html += `<summary class="category-title">${escapeHtml(cat.name)} <span class="count">${items.length}</span></summary>`;
     
     // Check if items have sub-sections
     const hasSubsections = items.some(item => item.subsection);
@@ -1746,9 +1598,8 @@ function renderContent(query) {
       renderItemCards(items);
     }
     
-    html += `</div>`;
+    html += '</details>';
   });
-  
   if (totalItems === 0) {
     content.innerHTML = '';
     noResults.style.display = 'block';
@@ -1758,24 +1609,6 @@ function renderContent(query) {
     bindCardClicks();
   }
 }
-
-// Search
-let searchTimer;
-document.getElementById('search').addEventListener('input', function(e) {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    const val = e.target.value.trim();
-    if (val) {
-      activeCategory = 'all';
-      document.querySelectorAll('.tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.cat === 'all');
-      });
-      renderContent(val);
-    } else {
-      renderContent();
-    }
-  }, 200);
-});
 
 // VIP Benefits System Overview (2026最新版)
 function renderVIPOverview() {
@@ -1942,7 +1775,7 @@ function shareSite() {
   }
   
   if (navigator.share) {
-    navigator.share({ title: '新华保险 · 资料库', url: url });
+    navigator.share({ title: '新华保险 · 资料库', url: url }).catch(e=>{if(e.name!=='AbortError')showToast('请使用浏览器菜单分享')});
   } else {
     const input = document.createElement('input');
     input.value = url;
@@ -1969,40 +1802,6 @@ window.addEventListener('scroll', function() {
   }
 });
 
-// 分类标签横滑：桌面鼠标拖拽 + 滚轮横滑 + 拖拽后屏蔽误点击
-(function(){
-  const el=document.getElementById('tabs');
-  if(!el) return;
-  let down=false, startX=0, startScroll=0, moved=false;
-  el.addEventListener('mousedown', function(e){ down=true; startX=e.pageX; startScroll=el.scrollLeft; moved=false; el.classList.add('dragging'); });
-  window.addEventListener('mouseup', function(){ down=false; el.classList.remove('dragging'); });
-  el.addEventListener('mousemove', function(e){
-    if(!down) return;
-    e.preventDefault();
-    const dx=e.pageX-startX;
-    el.scrollLeft=startScroll-dx;
-    if(Math.abs(dx)>5) moved=true;
-  });
-  el.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
-  el.addEventListener('wheel', function(e){
-    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ el.scrollLeft+=e.deltaY; e.preventDefault(); }
-  }, {passive:false});
-})();
-
-// Live clock
-(function updateClock(){
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  const h = now.getHours();
-  const min = String(now.getMinutes()).padStart(2, '0');
-  const sec = String(now.getSeconds()).padStart(2, '0');
-  const el = document.getElementById('clockText');
-  if (el) el.textContent = `${y}年${m}月${d}日 ${h}点${min}分${sec}秒`;
-  setTimeout(updateClock, 1000);
-})();
-
 // 图片灯箱（产品墙点击查看大图）
 function openLightbox(src, alt) {
   const img = document.getElementById('picLightboxImg');
@@ -2022,7 +1821,7 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLi
 // Init
 loadData();
 </script>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 
 </body>
 </html>

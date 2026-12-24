@@ -71,12 +71,15 @@
   .bottom-nav a.active { color: var(--primary); }
   .bottom-nav .bn-icon { font-size: 20px; }
 </style>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/handbook.css?v=hub-1224f">
 </head>
-<body>
+<body class="reference">
 <div class="app-container">
   <div class="train-header">
-<h1>🎓 知识资料库</h1>
-<p>产品说明 · 分红解读 · 公司实力 · 知识卡</p>
+<a href="index.html#library">← 返回资料下载</a>
+<h1>知识资料库</h1>
+<p>历史课件按原日期收录，产品版本、在售状态和利率请核对当期正式文件。</p>
   </div>
 
   <div class="filter-bar" id="filterBar"></div>
@@ -84,12 +87,12 @@
 
   <!-- 相关产品与资源（T095 交叉引用） -->
   <div class="rel-wrap">
-    <div class="rel-title">📦 相关产品与资源</div>
+    <div class="rel-title">相关资料</div>
     <div class="rel-grid">
-      <a class="rel-card" href="intro-yingmanxin.html">💡 盈满鑫产品解读</a>
-      <a class="rel-card" href="dividend.html">📈 红利实现率解读</a>
-<a class="rel-card" href="sales-qa.html">💬 常见问题说明</a>
-      <a class="rel-card" href="about-xinhua.html">🏢 认识新华</a>
+      <a class="rel-card" href="intro-yingmanxin.html">盈满鑫产品解读</a>
+      <a class="rel-card" href="dividend.html">红利查询</a>
+<a class="rel-card" href="sales-qa.html">常见问题说明</a>
+      <a class="rel-card" href="reader.html">公司介绍</a>
     </div>
   </div>
 
@@ -109,9 +112,10 @@ async function load() {
   try {
     const r = await fetch(TRAINING_URL);
     ALL = (await r.json()).courses || [];
+    ALL = ALL.map(c => (c.link || c.page) === "dividend-2025-interpretation.html" ? {...c, link:"reader.html?topic=dividend"} : c);
   } catch (e) {
     document.getElementById("courseGrid").innerHTML =
-      '<div class="empty">课程数据加载失败（需通过服务器或 GitHub Pages 访问）</div>';
+      '<div class="empty">暂时无法加载资料。请检查网络后刷新。</div>';
     return;
   }
   renderChips();
@@ -122,11 +126,12 @@ function renderChips() {
   const cats = ["全部", ...new Set(ALL.map(c => c.category))];
   const bar = document.getElementById("filterBar");
   bar.innerHTML = cats.map((c, i) =>
-    `<div class="filter-chip ${i === 0 ? "active" : ""}" data-cat="${c}">${c}</div>`).join("");
+    `<button type="button" aria-pressed="${i === 0}" class="filter-chip ${i === 0 ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
   bar.querySelectorAll(".filter-chip").forEach(ch => {
     ch.onclick = () => {
-      bar.querySelectorAll(".filter-chip").forEach(x => x.classList.remove("active"));
+      bar.querySelectorAll(".filter-chip").forEach(x => {x.classList.remove("active");x.setAttribute("aria-pressed","false");});
       ch.classList.add("active");
+      ch.setAttribute("aria-pressed","true");
       const cat = ch.dataset.cat;
       render(cat === "全部" ? ALL : ALL.filter(c => c.category === cat));
     };
@@ -138,18 +143,15 @@ function render(list) {
   if (!list.length) { grid.innerHTML = '<div class="empty">暂无该分类课程</div>'; return; }
   grid.innerHTML = list.map(c => `
     <div class="course-card">
-      <img class="course-cover" src="${c.cover || "assets/preview/hongan-card.jpg"}" alt="${c.title}" loading="lazy">
       <div class="course-body">
         <div class="course-cat">${c.category}</div>
         <div class="course-title">${c.title}</div>
         <div class="course-meta">
-          <span>📅 ${c.date}</span>
-          <span>👤 ${c.instructor || "—"}</span>
+          <span>资料日期　${c.date || "未标注"}</span>
         </div>
-        <div class="course-tags">${(c.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
         <div class="course-actions">
-          <a class="btn btn-primary btn-block" href="${c.link || c.page || "#"}">查看</a>
-          ${c.ppt ? `<a class="btn btn-outline btn-block" href="${c.ppt}">原始资料</a>` : ""}
+          ${c.link || c.page ? `<a class="btn btn-primary btn-block" href="${c.link || c.page}">查看资料</a>` : ""}
+          ${c.ppt ? `<a class="btn btn-outline btn-block" href="${c.ppt}" download>下载原件</a>` : ""}
         </div>
       </div>
     </div>`).join("");

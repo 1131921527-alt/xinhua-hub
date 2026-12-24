@@ -1,193 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="stylesheet" href="assets/css/theme.css">
-<title>红利实现率 · 新华保险公开信息披露</title>
-<style>
-  :root{
-    --blue:#2563EB; --blue-d:#1E40AF; --blue-l:#EFF6FF;
-    --ink:#0F172A; --sub:#64748B; --line:#E2E8F0; --bg:#F4F7FB;
-    --good:#16A34A; --warn:#D97706; --card:#FFFFFF;
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg); color:var(--ink); padding:0 0 40px;}
-  header{background:linear-gradient(135deg,var(--blue-d),var(--blue)); color:#fff; padding:22px 18px 18px;}
-  header h1{margin:0; font-size:20px; font-weight:700; letter-spacing:.5px;}
-  header .sub{margin-top:6px; font-size:12px; opacity:.9;}
-  header a.back{color:#fff; opacity:.85; font-size:13px; text-decoration:none; display:inline-block; margin-bottom:8px;}
-  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
-  .meta span{background:rgba(255,255,255,.16); padding:3px 9px; border-radius:20px; font-size:11px;}
-  .meta a{color:#fff;}
-  .wrap{max-width:720px; margin:0 auto; padding:14px 14px 0;}
-  .controls{position:sticky; top:0; background:var(--bg); z-index:5; padding:12px 0 10px;}
-  .search{width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:12px; font-size:15px; outline:none; background:#fff;}
-  .search:focus{border-color:var(--blue);}
-  .chips{display:flex; gap:8px; margin-top:9px; flex-wrap:wrap;}
-  .chip{padding:6px 13px; border-radius:20px; background:#fff; border:1px solid var(--line); font-size:13px; color:var(--sub); cursor:pointer;}
-  .chip.on{background:var(--blue); color:#fff; border-color:var(--blue);}
-  .count{font-size:12px; color:var(--sub); margin:10px 2px 4px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:12px; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,.04);}
-  .card-h{display:flex; align-items:center; justify-content:space-between; padding:13px 15px; cursor:default;}
-  .card-h .arrow{cursor:pointer;}
-  .card-h a.nm-link{display:flex;align-items:center;flex-wrap:wrap;flex:1;text-decoration:none;color:inherit;min-width:0;}
-  .card-h a.nm-link:hover .nm{text-decoration:underline;}
-  .card-h .nm{font-size:15px; font-weight:600; line-height:1.35;}
-  .badge{font-size:11px; padding:2px 9px; border-radius:20px; background:var(--blue-l); color:var(--blue-d); white-space:nowrap; margin-left:8px;}
-  .arrow{color:var(--sub); font-size:13px; transition:transform .2s; flex:none; margin-left:6px;}
-  .card.open .arrow{transform:rotate(90deg);}
-  .body{max-height:0; overflow:hidden; transition:max-height .28s ease;}
-  .card.open .body{max-height:1200px;}
-  table{width:100%; border-collapse:collapse; font-size:14px;}
-  th,td{padding:9px 15px; text-align:left; border-top:1px solid var(--line);}
-  th{background:var(--blue-l); color:var(--blue-d); font-weight:600; font-size:12px;}
-  td .rate{font-weight:700; font-size:15px;}
-  .r-good{color:var(--good);} .r-warn{color:var(--warn);}
-  .note{margin:16px 2px; padding:13px 15px; background:#FFF7ED; border:1px solid #FED7AA; border-radius:12px; font-size:12px; color:#9A3412; line-height:1.6;}
-  .note b{color:#7C2D12;}
-  .scope-note{margin:0 2px 14px;padding:13px 15px;background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid var(--blue);border-radius:12px;font-size:12px;color:#1E3A5F;line-height:1.75;}
-  .scope-note b{color:var(--blue-d);}
-  .scope-note p{margin:6px 0;}
-  .scope-note a{color:var(--blue-d);font-weight:700;}
-  .guide{margin:12px 2px 16px;}
-  .guide a{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:12px 14px; background:var(--blue-l); border:1px solid #BFDBFE; border-radius:12px; text-decoration:none; color:var(--blue-d); font-size:13px; line-height:1.5;}
-  .guide a b{font-weight:700;}
-  .guide a span{flex:1; color:var(--ink);}
-  .guide a svg{flex:none;}
-  .err{padding:30px; text-align:center; color:var(--sub); font-size:14px;}
-  /* 数字卡片 */
-  .div-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 2px 14px;}
-  .div-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,.04);}
-  .div-stat .v{font-size:24px;font-weight:800;color:var(--blue-d);line-height:1.1;}
-  .div-stat .l{font-size:11px;color:var(--sub);margin-top:4px;line-height:1.4;}
-  .div-stat.hl{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:#BFDBFE;}
-  .div-stat.hl .v{font-size:28px;}
-  @media(max-width:480px){.div-stat .v{font-size:20px}.div-stat.hl .v{font-size:24px}}
-  footer{text-align:center; font-size:11px; color:var(--sub); margin-top:20px; padding:0 16px;}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红利实现率查询 · 新华Hub</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/research.css?v=hub-1224f">
+<script defer src="assets/js/dividend-lookup.js?v=hub-1224f"></script>
 </head>
-<body>
-<header>
-  <a class="back" href="index.html">← 返回资料库</a>
-  <h1>📊 红利实现率</h1>
-  <div class="sub">新华保险 · 公开信息披露（官方同步）</div>
-  <div class="meta">
-    <span id="m-upd">更新：—</span>
-    <span><a id="m-src" href="https://www.newchinalife.com/node/2360" target="_blank" rel="noopener">数据来源：新华保险官网 ↗</a></span>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="div-stats">
-    <div class="div-stat hl"><div class="v">128%</div><div class="l">全系产品平均<br>红利实现率</div></div>
-    <div class="div-stat"><div class="v">97款</div><div class="l">披露产品数量<br>（现金+增额）</div></div>
-    <div class="div-stat"><div class="v">79%</div><div class="l">2024年实现率<br>≥100%产品占比</div></div>
-  </div>
-  <div class="scope-note">
-    <b>统计口径与时效说明（请先看这里）</b>
-    <p>本页上方三项是<b>全系披露产品统计</b>：全系产品平均红利实现率、披露产品数量、2024 年实现率≥100% 的产品占比，统计范围为官网当期披露的全部分红型产品；数据时间为 <b id="scope-date">2026-07-21</b>，属上一轮统计快照，<b>尚未重新核实，标记待业务核实</b>，数字保持原样不擅自改动。</p>
-    <p>新版<a href="about-xinhua.html#module-rates">公司介绍 · 2024—2025 历史现金红利实现率</a>展示的是<b>代表产品统计</b>：2024 年 3 只 + 2025 年 7 只代表产品的现金红利实现率，按官网逐产品查询核对，核对日为 <b>2026-11-11</b>。</p>
-    <p>两者统计范围、样本数量与年份口径都不同，<b>不能直接比较、不能互相替代</b>；本页也没有把代表产品的 2026-11-11 核对日期套用到尚未重新核实的全系统计上。</p>
-    <p>本页「≥100% 产品占比 79%」与销售问答页标注的「97 款中 80 款 ≥100%，约占 82%」<b>尚未取得同一统计年度、同一分母的官方对照</b>，两者年度或分母可能不同，<b>不可混用，也不代表未来分红</b>，请以官网逐产品披露为准。</p>
-  </div>
-  <div class="controls">
-    <input class="search" id="q" placeholder="搜索产品名称，如：宏御 / 华彩 / 年金">
-    <div class="chips" id="chips">
-      <div class="chip on" data-f="all">全部</div>
-      <div class="chip" data-f="现金红利型">现金红利型</div>
-      <div class="chip" data-f="增额红利型">增额红利型</div>
-    </div>
-  </div>
-  <div class="count" id="cnt"></div>
-  <div class="guide" id="guide">
-    <a href="https://www.newchinalife.com/node/2360" target="_blank" rel="noopener">
-      <b>🔍 官网查询入口</b>
-      <span>想查更多产品或历史年份？点此直接打开新华保险官网「红利实现率」披露页，在页面左上角搜索产品名称即可。</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-    </a>
-    <a href="dividend-2025-interpretation.html" style="margin-top:8px;background:#F0FDF4;border-color:#86EFAC;color:#166534;">
-      <b>📖 2025年分红深度解读</b>
-      <span>分红实现率怎么看？为什么有的产品超100%？新华投资实力如何？一篇讲透分红那些事。</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-    <a href="hongli-realization.html" style="margin-top:8px;background:#FEF3C7;border-color:#FCD34D;color:#92400E;">
-      <b>💡 红利实现率概念科普</b>
-      <span>什么是红利实现率？和演示利率什么关系？客户常问的分红问题都在这里。</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-  <div id="list"></div>
-  <div class="note" id="noteBox"></div>
-  <footer>本页红利实现率数据同步自新华保险官网公开信息披露，仅供产品展示与学习参考，不构成任何产品建议或收益承诺。</footer>
-</div>
-
-<script>
-let DATA = null, filter = 'all', kw = '';
-const $ = s => document.querySelector(s);
-
-function rateClass(r){ return r >= 100 ? 'r-good' : 'r-warn'; }
-function latestRate(p){
-  if(!p.records || !p.records.length) return null;
-  return p.records.reduce((a,b)=> b.year > a.year ? b : a);
-}
-
-function render(){
-  if(!DATA) return;
-  const list = $('#list'); list.innerHTML = '';
-  const kw2 = kw.trim();
-  let shown = 0;
-  DATA.products.forEach((p, i) => {
-    if(filter !== 'all' && p.type !== filter) return;
-    if(kw2 && !p.name.includes(kw2)) return;
-    shown++;
-    const lr = latestRate(p);
-    const card = document.createElement('div');
-    card.className = 'card';
-    let rows = (p.records||[]).map(r =>
-      `<tr><td>${r.year}</td><td>${r.label}</td><td><span class="rate ${rateClass(r.rate)}">${r.rate}%</span></td></tr>`).join('');
-    card.innerHTML = `
-      <div class="card-h">
-        <a class="nm-link" href="${DATA.sourceUrl}?productName=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">
-          <span class="nm">${p.name}</span>
-          <span class="badge">${p.type}</span>
-        </a>
-        <span style="display:flex;align-items:center;gap:8px;">
-          ${lr ? `<span class="rate ${rateClass(lr.rate)}">最新 ${lr.rate}%</span>` : ''}
-          <span class="arrow" onclick="this.closest('.card').classList.toggle('open')">▶</span>
-        </span>
-      </div>
-      <div class="body"><table>
-        <thead><tr><th>分红年度</th><th>实现率类型</th><th>实现率</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>`;
-    list.appendChild(card);
-  });
-  $('#cnt').textContent = `共显示 ${shown} / ${DATA.products.length} 款分红型产品`;
-  if(shown === 0) list.innerHTML = '<div class="err">没有匹配的产品，换个关键词试试。</div>';
-}
-
-function init(d){
-  DATA = d;
-  $('#m-upd').textContent = '全系统计截至：' + (d.updated || '—') + '（未重新核实）';
-  $('#scope-date').textContent = d.updated || '—';
-  if(d.sourceUrl) $('#m-src').href = d.sourceUrl;
-  if(d.note) $('#noteBox').innerHTML = '<b>重要说明：</b>' + d.note;
-  render();
-}
-
-fetch('dividend.json', {cache:'no-store'})
-  .then(r => r.json()).then(init)
-  .catch(e => { $('#list').innerHTML = '<div class="err">数据加载失败，请稍后刷新（' + e.message + '）</div>'; });
-
-$('#q').addEventListener('input', e => { kw = e.target.value; render(); });
-$('#chips').addEventListener('click', e => {
-  const c = e.target.closest('.chip'); if(!c) return;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
-  c.classList.add('on'); filter = c.dataset.f; render();
-});
-</script>
-
-</body>
-</html>
+<body class="research">
+<header><nav><a href="index.html">新华 Hub</a><a href="reader.html?topic=dividend">分红解读</a><a href="https://www.newchinalife.com/node/2360" target="_blank" rel="noopener">官网核对 ↗</a></nav>
+<h1>红利实现率查询</h1><p>2021–2025 年｜请核对合同全称和版本。</p></header>
+<main>
+<div class="filter"><label>产品名称<input type="search" id="q" placeholder="例如：宏耀世家" autocomplete="off"></label>
+<label>红利类型<select id="kind"><option value="">全部类型</option><option>现金</option><option>增额</option><option>终了</option></select></label>
+<label>分红年度<select id="year"><option value="">全部年度</option></select></label></div>
+<p class="hint">实现率比较实际红利与演示红利，不是保单收益率。产品平均水平不代表每张保单，未来红利可能为零。</p>
+<div class="result-line"><span id="cnt" role="status">正在读取记录…</span><button id="clear">重置</button></div>
+<div id="list"></div>
+<footer>资料：新华保险官网公开披露。仅列实际有记录的年度，未列出不代表红利为零，也不代表在售。增额和终了红利的实现率不能相加。</footer>
+</main>
+</body></html>

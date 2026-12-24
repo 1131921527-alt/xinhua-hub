@@ -72,11 +72,18 @@ body{background:var(--bg);color:var(--ink);
 .drawer .close{position:absolute;left:12px;top:14px;background:none;border:none;
   font-size:22px;color:var(--sub);cursor:pointer}
 </style>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/handbook.css?v=hub-1224f">
 </head>
-<body>
+<body class="reference clause">
 <div class="topbar">
-  <span class="ico">📜</span>
+  <a class="return" href="index.html#library" aria-label="返回资料库">返回</a>
   <span class="ttl" id="barTtl">宏御世家终身寿险（分红型） · 条款文字版</span>
+  <div class="type-controls">
+  <button id="fsUp" title="缩小字体">A-</button>
+  <button id="fsDn" title="放大字体">A+</button>
+  <button id="top" title="回到顶部">↑</button>
+</div>
   <button id="tocBtn">目录</button>
 </div>
 <div class="progress"><i id="prog"></i></div>
@@ -363,11 +370,7 @@ body{background:var(--bg);color:var(--ink);
       <p class="indent">2.因履行本合同发生的争议，由当事人协商解决，协商不成的，依法向人民法院提起诉讼。</p>
     </div>
 </div>
-<div class="fab">
-  <button id="fsUp" title="缩小字体">A-</button>
-  <button id="fsDn" title="放大字体">A+</button>
-  <button id="top" title="回到顶部">↑</button>
-</div>
+
 <div class="drawer" id="drawer">
   <div class="panel">
     <button class="close" id="closeDrawer">×</button>

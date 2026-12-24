@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/calc-common.css">
 <title>宏禧来（分红型）理财计划 · 在线演算器</title>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
 <script src="display-rules.js"></script>
@@ -206,8 +206,8 @@ body.capturing .intro-row > .section:first-child{margin-right:0 !important;}
   .intro-row > .section:nth-child(2){border-left-width:2px;}
 }
 </style>
-<script defer src="assets/js/calculator-theme.js"></script>
-<script src="assets/js/calculator-reserve.js?v=20261111"></script></head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/calculator-reserve.js?v=20261111"></script><script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
 <div class="wrap">
@@ -254,7 +254,7 @@ body.capturing .intro-row > .section:first-child{margin-right:0 !important;}
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <button class="view-mode-btn" id="viewModeBtn" onclick="toggleViewMode()">显示模式：60岁后每5年</button>
     <span class="tip">导出效果图同款版式</span>
   </div>
@@ -338,7 +338,7 @@ let manualView = false;
 
 const VIEW_MODE_LABELS = { all: '全部显示', '5y60': '60岁后每5年', '5y70': '70岁后每5年', '5y75': '75岁后每5年' };
 
-function toggleViewMode(){
+window.changePlanYears=function(mode){manualView=true;viewMode=mode;if(DATA)generate();};function toggleViewMode(){
   manualView = true;
   const modes = ['all', '5y60', '5y70', '5y75'];
   const idx = modes.indexOf(viewMode);
@@ -367,7 +367,7 @@ async function loadData(){
   generate();
 }
 
-function generate(){
+function generate(){ const planInput=PlanView.start();
   if(!DATA) return loadData();
   const age = parseInt(document.getElementById('age').value);
   const period = parseInt(document.getElementById('period').value);
@@ -415,7 +415,7 @@ function generate(){
     const btn = document.getElementById('viewModeBtn');
     if (btn) btn.textContent = '显示模式：' + VIEW_MODE_LABELS[viewMode];
   }
-  let displayRows = window.filterDisplayRows(rows, viewMode);
+  let displayRows = PlanView.compact(rows) || window.filterDisplayRows(rows, viewMode);
   let html = '';
   // 储备期读取统一产品规则配置（宏禧来：dynamic，规则 rate<=0）
   const RULE = window.getProductRule('hongxilai');
@@ -439,9 +439,9 @@ function generate(){
     </tr>`;
   });
   document.getElementById('resultBody').innerHTML = html;
-}
+PlanView.finish(planInput); }
 
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
   // await 之后再调 showSaveFilePicker 会被浏览器以"激活已过期"拒绝（无法选择保存位置）
   let _fileHandle = null, _preAborted = false;
@@ -485,7 +485,7 @@ async function downloadImage(){
     const maxScale = isWechatEnv ? 2.5 : 4;
     const maxCanvasPixels = isWechatEnv ? 8000000 : 16000000;
     // 先量高度（必须在计算 captureScale 前声明，否则 const 暂时性死区会抛错导致下载失败）
-    const captureH = plan.scrollHeight;
+    const captureH = Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     let captureScale = maxScale;
     if (captureW * captureH * captureScale * captureScale > maxCanvasPixels) {
       captureScale = Math.floor(Math.sqrt(maxCanvasPixels / (captureW * captureH)) * 10) / 10;
@@ -500,7 +500,7 @@ async function downloadImage(){
       windowWidth: captureW,
       windowHeight: captureH + 100,
       width: captureW,
-      height: captureH,
+
       scrollX: 0,
       scrollY: 0,
       logging: false
@@ -515,12 +515,12 @@ async function downloadImage(){
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
     // 无条件先生成 blob，确保手机端/桌面端都能拿到（修复手机端 blob 未定义导致下载无反应）
     const _blob = await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl = URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close(); URL.revokeObjectURL(_blobUrl);
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     // 微信/手机端：页面内显示图片，提示长按保存；桌面：直接下载
     const isWechatEnv2 = /MicroMessenger/i.test(navigator.userAgent);

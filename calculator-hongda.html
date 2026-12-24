@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/calc-common.css">
 <title>宏达人生年金保险（分红型）· 在线演算器</title>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
 <script src="display-rules.js"></script>
@@ -141,11 +141,11 @@ body.capturing .plan-foot-source,body.capturing .plan-foot-note{padding:8px 4px!
   .view-mode-btn{margin-left:0;margin-top:8px;}
 }
 </style>
-<script defer src="assets/js/calculator-theme.js"></script>
-<script src="assets/js/calculator-reserve.js?v=20261111"></script></head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/calculator-reserve.js?v=20261111"></script><script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
-<div class="calc-cover-banner"><img src="assets/preview/hongda-card.svg" alt="宏达人生"><div class="calc-cover-overlay"><span>宏达人生年金保险（分红型）</span></div></div>
+<div class="calc-cover-banner"><div class="calc-cover-overlay"><span>宏达人生年金保险（分红型）</span></div></div>
 <div class="wrap">
   <div class="input-card">
     <div class="form-row">
@@ -209,7 +209,7 @@ body.capturing .plan-foot-source,body.capturing .plan-foot-note{padding:8px 4px!
   <div class="no-export" style="margin:12px 16px;padding:12px;border:1px solid #c3d6ef;background:#f0f6ff;border-radius:8px;font-size:14px;line-height:1.7"><strong>已恢复原版Excel累积生息演示。</strong>本页依原Excel逐年取整；小程序样本采用保留中间精度、最终显示取整，女55岁/趸交100万元样本累计红利最大相差7元，原因已定位，不通过改写图片数字消除差异。状态：partially_verified；不适用于锦泰版。</div>
 
   <div class="dl-bar">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <button class="view-mode-btn" id="viewModeBtn" onclick="toggleViewMode()">显示模式：一页通常用年份</button>
     <span class="tip">列开关可隐藏列，下载图同步生效</span>
   </div>
@@ -353,7 +353,7 @@ function refreshAgeLimit(){
     `当前组合：${isGE ? '个人养老金' : '非个养'} / ${currentGender === 1 ? '女' : '男'} / ${termLabel(term)}，最高投保年龄 ${maxA} 周岁，${minP.toLocaleString('zh-CN')}元起售。保险期间至105周岁，第5年领关爱金，第6年起年年领年金，满期返还所交保费。`;
   generate();
 }
-function toggleViewMode(){
+window.changePlanYears=function(mode){currentViewMode=mode;renderTable();};function toggleViewMode(){
   const modes = ['miniapp','all', '5y60', '5y70', '5y75'];
   const idx = modes.indexOf(currentViewMode);
   currentViewMode = modes[(idx + 1) % modes.length];
@@ -382,7 +382,7 @@ function lookup(g, age, term){
   return CALC_DATA && CALC_DATA[`${g}_${age}_${term}`];
 }
 
-function generate(){
+function generate(){ const planInput=PlanView.start();
   allRows=[];
   document.getElementById('resultBody').innerHTML='';
   hideErr();
@@ -447,17 +447,17 @@ function generate(){
   document.getElementById('caseInfo').textContent =
     `VIP${genderStr}，今年${age}周岁，${termLabel(term)}、年交${fmt(prem)}元，购买宏达人生年金保险（分红型），保险期间至105周岁`;
 
-  currentViewMode = 'miniapp';
+  currentViewMode = document.getElementById('years-select')?.value || 'miniapp';
   document.getElementById('viewModeBtn').textContent = '显示模式：' + VIEW_MODE_LABELS[currentViewMode];
   renderTable();
-}
+PlanView.finish(planInput); }
 
 function renderTable(){
   const body = document.getElementById('resultBody');
   if(!body) return;
   if(!allRows.length){ body.innerHTML = ''; return; }
 
-  const displayRows = currentViewMode==='miniapp'?allRows.filter(r=>r.t<=25||r.t%5===0||r.t===allRows.length):window.filterDisplayRows(allRows, currentViewMode);
+  const displayRows = PlanView.compact(allRows) || (currentViewMode==='miniapp'?allRows.filter(r=>r.t<=25||r.t%5===0||r.t===allRows.length):window.filterDisplayRows(allRows, currentViewMode));
   // 储备期在"当年收益率"列合并为一个单元格
   const shownReserve = displayRows.filter(r => r.t <= reserveEnd);
   const reserveCount = shownReserve.length;
@@ -544,7 +544,7 @@ function saveCols(){
   try{ localStorage.setItem(COL_STORE_KEY, JSON.stringify(map)); }catch(e){}
 }
 
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   if(!allRows.length){showErr('请先生成有效演示结果。');return;}
   const plan = document.getElementById('planArea');
   if(!plan){ toast('未找到计划书区域'); return; }
@@ -588,7 +588,7 @@ async function downloadImage(){
       }
     })();
     const captureW = plan.offsetWidth || 1200;
-    const captureH = plan.scrollHeight;
+    const captureH = Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv = /MicroMessenger/i.test(navigator.userAgent);
     const maxCanvasPixels = isWechatEnv ? 8000000 : 16000000;
     let captureScale = 2;
@@ -600,14 +600,14 @@ async function downloadImage(){
       scale: captureScale, backgroundColor: '#fff', useCORS: true,
       windowWidth: document.documentElement.scrollWidth,
       windowHeight: document.documentElement.scrollHeight,
-      width: captureW, height: captureH, scrollX: 0, scrollY: 0, logging: false
+      width: captureW, scrollX: 0, scrollY: 0, logging: false
     });
     window.scrollTo(0, oldScrollTop);
     const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-    const blobUrl = URL.createObjectURL(blob);
+    if(!isCurrent())return; if(!blob)throw Error('无法生成图片'); const blobUrl=URL.createObjectURL(blob);
     if(fileHandle){
-      try{ const w = await fileHandle.createWritable(); await w.write(blob); await w.close(); URL.revokeObjectURL(blobUrl); toast('计划书已保存'); return; }
-      catch(e){ URL.revokeObjectURL(blobUrl); fileHandle = null; }
+      try{ if(!await PlanView.writeImage(fileHandle,blob,isCurrent)){URL.revokeObjectURL(blobUrl);return;} URL.revokeObjectURL(blobUrl); toast('计划书已保存'); return; }
+      catch(e){ if(!isCurrent()){URL.revokeObjectURL(blobUrl);return;} fileHandle = null; }
     }
     const isWechatEnv2 = /MicroMessenger/i.test(navigator.userAgent);
     const isMobile2 = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;

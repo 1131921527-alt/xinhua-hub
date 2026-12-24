@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/calc-common.css">
 <title>宏愿人生养老年金（分红型）· 在线演算器</title>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
 <script src="display-rules.js"></script>
@@ -156,11 +156,11 @@ body.capturing .key-metrics{display:none !important;}
   /* 导出图保留核心指标卡，已在上方定义放大样式 */
 
 </style>
-<script defer src="assets/js/calculator-theme.js"></script>
-<script src="assets/js/calculator-reserve.js?v=20261111"></script></head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/calculator-reserve.js?v=20261111"></script><script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
-<div class="calc-cover-banner"><img src="assets/preview/hongyuan-card.jpg" alt="宏愿人生"><div class="calc-cover-overlay"><span>宏愿人生养老年金（分红型）</span></div></div>
+<div class="calc-cover-banner"><div class="calc-cover-overlay"><span>宏愿人生养老年金（分红型）</span></div></div>
 <div class="wrap">
   <div class="input-card">
     <div class="form-row">
@@ -223,7 +223,7 @@ body.capturing .key-metrics{display:none !important;}
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <button class="view-mode-btn" id="viewModeBtn" onclick="toggleViewMode()">显示模式：60岁后每5年</button>
     <span class="tip">导出效果图同款版式</span>
   </div>
@@ -302,7 +302,7 @@ let manualView = false;
 
 const VIEW_MODE_LABELS = { all: '全部显示', '5y60': '60岁后每5年', '5y70': '70岁后每5年', '5y75': '75岁后每5年' };
 
-function toggleViewMode(){
+window.changePlanYears=function(mode){manualView=true;viewMode=mode;if(DATA)generate();};function toggleViewMode(){
   manualView = true;
   const modes = ['all', '5y60', '5y70', '5y75'];
   const idx = modes.indexOf(viewMode);
@@ -347,7 +347,7 @@ async function loadData(){
   generate();
 }
 
-function generate(){
+function generate(){ const planInput=PlanView.start();
   if(!DATA) return loadData();
   const age = parseInt(document.getElementById('age').value);
   const term = parseInt(document.getElementById('term').value);
@@ -418,7 +418,7 @@ function generate(){
     const btn = document.getElementById('viewModeBtn');
     if (btn) btn.textContent = '显示模式：' + VIEW_MODE_LABELS[viewMode];
   }
-  let displayRows = window.filterDisplayRows(rows, viewMode);
+  let displayRows = PlanView.compact(rows) || window.filterDisplayRows(rows, viewMode);
   // 储备期读取统一产品规则配置（宏愿：fixed，前5年）
   const RULE = window.getProductRule('hongyuan');
   const reserveYears = CalculatorReserve.end(rows,{year:r=>r.yr,benefit:r=>r.survival,principal:totalPrem,term,rate:r=>r.yieldVal});
@@ -459,9 +459,9 @@ function generate(){
 
   updateFormText();
   (function(){var km=document.getElementById('keyMetrics');if(!km)return;var lr=rows[rows.length-1];document.getElementById('kmMaturity').textContent=fmt(lr.survival);document.getElementById('kmCum').textContent=fmt(lr.survival-totalPrem);document.getElementById('kmRate').textContent=((lr.survival-totalPrem)/(totalPrem*maxYear)*100).toFixed(2)+'%';})();
-}
+PlanView.finish(planInput); }
 
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   const plan = document.getElementById('planArea');
   if(!plan){ if(typeof showToast==='function') showToast('未找到计划书区域'); return; }
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
@@ -510,7 +510,7 @@ async function downloadImage(){
       }
     })();
     const captureW = plan.offsetWidth || 1200;
-    const captureH = plan.scrollHeight;
+    const captureH = Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv = /MicroMessenger/i.test(navigator.userAgent);
     const maxCanvasPixels = isWechatEnv ? 8000000 : 16000000;
     let captureScale = 2;
@@ -525,7 +525,7 @@ async function downloadImage(){
       windowWidth: document.documentElement.scrollWidth,
       windowHeight: document.documentElement.scrollHeight,
       width: captureW,
-      height: captureH,
+
       scrollX: 0,
       scrollY: 0,
       logging: false
@@ -534,12 +534,12 @@ async function downloadImage(){
     const filename = '宏愿人生理财计划书.png';
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
     const _blob = await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl = URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close(); URL.revokeObjectURL(_blobUrl);
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     const isWechatEnv2 = /MicroMessenger/i.test(navigator.userAgent);
     const isMobile2 = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;

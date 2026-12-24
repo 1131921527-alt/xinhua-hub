@@ -1,0 +1,130 @@
+{
+  "verifiedOn": "2026-12-24",
+  "profile": {
+    "founded": "1996-09",
+    "headquarters": "北京",
+    "type": "全国性、国有控股的大型上市寿险公司",
+    "H": "2011-12-15 01336",
+    "A": "2011-12-16 601336",
+    "customersAt2025End": {
+      "individualsWan": 3062.1,
+      "institutionsWan": 7.8
+    },
+    "fortuneGlobal500": {
+      "2025": 498,
+      "2026": 414
+    },
+    "references": [
+      "2025 PDF6、印刷14、106",
+      "history",
+      "2026H1 印刷10",
+      "fortune"
+    ]
+  },
+  "baowuSteel2025": {
+    "globalRank": 1,
+    "crudeSteelMillionTonnes": 124.76
+  },
+  "returns": [
+    [
+      2021,
+      5.9,
+      null,
+      4.3,
+      "2022 印刷24"
+    ],
+    [
+      2022,
+      4.3,
+      null,
+      4.6,
+      "2022 印刷24"
+    ],
+    [
+      2023,
+      1.8,
+      2.6,
+      3.4,
+      "2024 印刷33，重述"
+    ],
+    [
+      2024,
+      5.8,
+      8.5,
+      3.2,
+      "2025 印刷43"
+    ],
+    [
+      2025,
+      6.6,
+      5,
+      2.8,
+      "2025 印刷43"
+    ]
+  ],
+  "subscriptions": [
+    {
+      "name": "国丰兴华鸿鹄志远二期私募证券投资基金",
+      "date": "2025-05-22",
+      "amount": 10000
+    },
+    {
+      "name": "国丰兴华鸿鹄志远三期1号私募证券投资基金",
+      "date": "2025-07-04",
+      "amount": 11250
+    }
+  ],
+  "note": "null 表示年报同表未列。2022与2023不可直接比较；2023重述；2025综合口径增加权益法其他综合收益变动。不是保单收益。",
+  "updates": {
+    "2026-06-30": {
+      "embedded": 310384,
+      "source": "2026H1 印刷13"
+    },
+    "2026-09-30": {
+      "assets": 2017114,
+      "invested": 1961944,
+      "coreSolvencyPct": 126.17,
+      "solvencyPct": 191.97,
+      "references": [
+        "2026Q3official 1、5",
+        "2026Q3solv 印刷12"
+      ]
+    },
+    "2026-01/09": {
+      "premium": 178741,
+      "premiumYoYPct": 3.5,
+      "profit": 22282,
+      "profitYoYPct": -32.2,
+      "nbv": 8873,
+      "annualizedTotalPct": 3.5,
+      "annualizedComprehensivePct": 5,
+      "source": "2026Q3official 2、4–6"
+    },
+    "solvencyFilingOnly2026Q3": {
+      "investmentYtdPct": 4.45,
+      "comprehensiveYtdPct": 3.1,
+      "investmentQuarterPct": 1.19,
+      "source": "2026Q3solv 印刷13",
+      "note": "本年度累计非年化，非上市公司年化总投资收益率；不作同业排名。"
+    }
+  },
+  "urls": {
+    "2021": "https://static-cdn.newchinalife.com/ncl/pdf/20220331/c1d1e9f5-a42e-4abf-bfe6-b2909e68b643.pdf",
+    "2022": "https://static-cdn.newchinalife.com/ncl/pdf/20230330/37764e32-e753-4390-832f-6cd36720cdd9.pdf",
+    "2023": "https://static-cdn.newchinalife.com/ncl/pdf/20240327/308ba549-850f-4a9c-9bf4-aaadc0b8e6b4.pdf",
+    "2024": "https://static-cdn.newchinalife.com/ncl/pdf/20250327/964af6ae-ac0b-456b-9aad-8c06ac39f5ab.pdf",
+    "2025": "https://static-cdn.newchinalife.com/ncl/pdf/20260327/d5c70560-e595-4188-a006-643ad4766e0d.pdf",
+    "2026H1": "https://static-cdn.newchinalife.com/ncl/pdf/20260827/d56b5a07-3382-4bc4-8412-a7f460cd0050.pdf",
+    "2026Q3official": "https://static-cdn.newchinalife.com/ncl/pdf/20261030/ebdb1388-a55e-4157-bcd4-488c7a244800.pdf",
+    "2026Q3solv": "https://static-cdn.newchinalife.com/ncl/pdf/20261030/0a3e9fef-4768-4245-a29a-7efdf71320dc.pdf",
+    "cic23": "https://www.china-inv.cn/chinainven/xhtml/Media/2023CN.pdf",
+    "nci": "https://www.newchinalife.com/info/1564",
+    "solvency": "https://www.newchinalife.com/info/1453?BrowsAgent=2",
+    "history": "https://www.newchinalife.com/spage/cn/newsCenter/2011.html",
+    "cic": "https://www.china-inv.cn/china_inv/About_CIC/Who_We_Are.shtml",
+    "worldsteel": "https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/",
+    "fortune": "https://www.fortunechina.com/fortune500/c/2026-07/28/content_475426.htm",
+    "ownership": "https://www.newchinalife.com/m/spage/cn/shareholderEquity/index.html",
+    "dividend": "https://www.newchinalife.com/node/2360"
+  }
+}

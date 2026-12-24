@@ -204,8 +204,10 @@
   }
   .flow-footer strong { color: var(--primary); }
 </style>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/css/handbook.css?v=hub-1224f">
 </head>
-<body>
+<body class="reference">
   <div class="header">
     <a class="back" href="./">← 返回</a>
     <h2 id="title">文件预览</h2>
@@ -218,13 +220,13 @@
   </div>
 
   <div class="toggle-bar" id="toggleBar">
-    <button class="toggle-btn active" id="btnImgView" onclick="showImage()">📷 图片版</button>
-    <button class="toggle-btn" id="btnTextView" onclick="showText()">📝 文字版</button>
+    <button class="toggle-btn active" id="btnImgView" onclick="showImage()">图片版</button>
+    <button class="toggle-btn" id="btnTextView" onclick="showText()">文字版</button>
   </div>
 
   <div class="viewer-wrap">
-    <iframe id="viewer" src=""></iframe>
-    <div id="imgViewer"><img id="imgEl" src="" alt=""></div>
+    <iframe id="viewer" title="资料预览" referrerpolicy="no-referrer"></iframe>
+    <div id="imgViewer"><img id="imgEl" alt="资料图片"></div>
     <div id="textViewer"></div>
 
     <!-- Loading overlay -->
@@ -244,8 +246,8 @@
   </div>
 
   <div class="bottom-bar">
-    <a id="dlBtn" class="btn btn-primary" href="" download>📥 下载文件</a>
-    <button class="btn btn-secondary" onclick="openInNew()">🌐 浏览器打开</button>
+    <a id="dlBtn" class="btn btn-primary" href="" download>下载文件</a>
+    <button class="btn btn-secondary" onclick="openInNew()">打开原件</button>
   </div>
 
   <!-- ========== 文字版出单流程数据 ========== -->
@@ -393,28 +395,29 @@
 
   // ===== 主逻辑 =====
   const params = new URLSearchParams(location.search);
-  const file = decodeURIComponent(params.get('file') || '');
-  const title = decodeURIComponent(params.get('title') || '文件预览');
+  const file = params.get('file') || '';
+  const title = params.get('title') || '文件预览';
   const type = (params.get('type') || '').toLowerCase();
 
   // 安全校验：file 参数必须落在 files/ 目录内
   function isSafeFile(f) {
-    if (typeof f !== 'string' || !f) return false;
-    if (/^https?:\/\//i.test(f) || f.startsWith('//') || f.startsWith('data:')) return false;
-    if (f.indexOf('..') !== -1 || f.indexOf('\0') !== -1) return false;
-    return f.indexOf('files/') === 0;
+    // URLSearchParams 已解码一次。只接受站内原始相对路径，不接受重复编码的路径。
+    if (typeof f !== 'string' || !f.startsWith('files/') || /[\\#?\x00-\x1f\x7f]|%[0-9a-f]{2}/i.test(f)) return false;
+    if (f.split('/').some(part => !part || part === '.' || part === '..')) return false;
+    return new URL(f, location.href).href.startsWith(new URL('files/', location.href).href);
   }
 
   document.getElementById('title').textContent = title;
 
   // 下载按钮：优先使用原图（files/originals/），回退到当前文件
   const dlBtn = document.getElementById('dlBtn');
-  dlBtn.href = file; // 默认用当前文件
+  const valid = isSafeFile(file);
+  if (valid) dlBtn.href = file; // 默认用当前文件
   // 异步加载mapping，如果有原图则切换到原图
-  fetch('files/originals/mapping.json')
+  if (valid) fetch('files/originals/mapping.json')
     .then(r => r.ok ? r.json() : null)
     .then(map => {
-      if (map && map[file]) {
+      if (map && isSafeFile(map[file])) {
         dlBtn.href = map[file];
         // 设置download属性为原始文件名
         const origName = map[file].split('/').pop();
@@ -493,7 +496,18 @@
   // 显示加载中
   loadingOverlay.classList.remove('hidden');
 
-  if (hasText) {
+  if (!valid) {
+    hideLoading();
+    viewer.style.display = 'none';
+    noPreview.style.display = 'block';
+    document.getElementById('title').textContent = '资料预览';
+    typeIcon.textContent = '';
+    typeMsg.textContent = file ? '此链接不可用，请从资料库重新选择。' : '请先选择要查看的资料。';
+    dlBtn.href = 'index.html#library';
+    dlBtn.removeAttribute('download');
+    dlBtn.textContent = '返回资料库';
+    dlBtn.nextElementSibling.remove();
+  } else if (hasText) {
     // 有文字版 → 显示切换按钮
     toggleBar.classList.add('show');
     viewer.style.display = 'none';
@@ -503,7 +517,7 @@
     const textFirstTitles = ['交清增额释义', '在售产品投保年龄及起售金额'];
     imgEl.src = file;
     imgEl.onload = () => { hideLoading(); };
-    imgEl.onerror = () => { hideLoading(); imgViewer.style.display = 'none'; };
+    imgEl.onerror = () => { showText(); };
     if (textFirstTitles.includes(title)) {
       showText();
     } else {
@@ -519,43 +533,34 @@
       showFileFallback({
         icon: fileIcon(),
         msg: 'PPT / Office 文件暂不支持手机内直接预览',
-        guide: '请点击下方「下载文件」保存到手机查看<br>或点「浏览器打开」用手机浏览器查看'
+        guide: '请点击下方「下载文件」保存到手机查看<br>如微信限制保存，请点右上角「…」选择「在浏览器打开」'
       });
     } else {
-      // 桌面端：使用 Microsoft Office Online Viewer 在线预览
-      if (isWeChat) {
-        showWeChatHint('微信内可能无法直接预览Office文件，如加载失败请点击「浏览器打开」或下载后查看');
-      }
-      const absUrl = getAbsoluteUrl(file);
-      const officeUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(absUrl);
-      viewer.style.display = 'block';
-      viewer.src = officeUrl;
-      document.querySelector('.loading-text').textContent = '正在加载在线预览，请稍候...';
-      viewer.onload = () => { hideLoading(); };
-      // Office文件超时时间更长（大文件可能需要时间）
-      setTimeout(() => {
-        if (!loadingOverlay.classList.contains('hidden')) {
-          hideLoading();
-          showFileFallback({
-            icon: fileIcon(),
-            msg: '在线预览加载超时',
-            guide: '请点击下方「下载文件」或「浏览器打开」查看'
-          });
-        }
-      }, 20000);
+      showFileFallback({
+        icon: fileIcon(), msg: 'Office 文档',
+        guide: '可下载到本地查看。仅在选择在线预览时，才会把公开文件地址提供给微软。'
+      });
+      const onDemand = document.createElement('button');
+      onDemand.className = 'btn btn-primary';
+      onDemand.textContent = '用 Microsoft 预览';
+      onDemand.addEventListener('click', () => {
+        const src = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(getAbsoluteUrl(file));
+        window.open(src, '_blank', 'noopener,noreferrer');
+      });
+      typeMsg.append(document.createElement('br'), onDemand);
     }
   } else if (isPdf) {
     if (isWeChat && isIOS) {
       // iOS 微信内 iframe 加载 PDF 经常白屏，直接引导到系统浏览器或下载
-      showWeChatHint('苹果微信内无法直接预览PDF，请点「浏览器打开」用Safari查看，或下载后查看');
+      showWeChatHint('如无法预览，点微信右上角「…」选择「在浏览器打开」，再用 Safari 查看或保存。');
       showFileFallback({
         icon: '📕',
         msg: 'PDF 暂无法在当前环境预览',
-        guide: '请点「浏览器打开」用 Safari 查看<br>或点「下载文件」保存到手机'
+        guide: '请从微信右上角「…」选择「在浏览器打开」，再查看或保存 PDF。'
       });
     } else {
       if (isWeChat) {
-        showWeChatHint('微信内如显示空白，请点「浏览器打开」用系统浏览器查看');
+        showWeChatHint('微信内如显示空白，请点微信右上角「…」选择「在浏览器打开」后查看');
       }
       viewer.style.display = 'block';
       const pdfUrl = file + (file.indexOf('#') === -1 ? '#view=FitH' : '');
@@ -628,7 +633,7 @@
     document.getElementById('btnImgView').classList.add('active');
     document.getElementById('btnTextView').classList.remove('active');
     // 重新触发加载
-    if (!imgEl.src) imgEl.src = file;
+    if (valid && !imgEl.src) imgEl.src = file;
   }
 
   // 切换到文字版
@@ -642,10 +647,8 @@
   }
 
   function openInNew() {
-    if (isWeChat) {
-      showWeChatHint('请点击右上角「···」选择「在浏览器中打开」，再下载或查看文件');
-    }
-    window.open(file, '_blank');
+    if (isWeChat) showWeChatHint('如受限制，请从微信右上角「…」选择「在浏览器打开」。');
+    if (valid) window.open(file, '_blank', 'noopener,noreferrer');
   }
   </script>
 </body>

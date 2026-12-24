@@ -84,14 +84,14 @@
 </style>
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
-<script defer src="assets/js/calculator-theme.js"></script>
-</head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="back-link" href="index.html">← 返回资料库</a>
 <div class="wrap">
   <div class="title-bar">
     <h1>宏坤人生养老年金保险（分红型） · 利益演示计算器</h1>
-    <p>新华保险 · 养老年金保险（分红型）。输入被保人信息，自动演算各保单年度养老年金/祝寿金、满期、身故、现金价值、累积红利及生存总利益。前5年为储备期。</p>
+    <p>新华保险 · 养老年金保险（分红型）。输入被保人信息，自动演算各保单年度养老年金/祝寿金、满期、身故、现金价值、累积红利及生存总利益。</p>
   </div>
 
   <div class="card">
@@ -147,7 +147,7 @@
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar no-export">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <span class="tip" style="margin:0 0 0 12px;">导出效果图同款版式，含完整演算表</span>
   </div>
 
@@ -216,7 +216,7 @@ function fmt(n){
   return Math.round(n).toLocaleString('zh-CN');
 }
 
-async function generate(){
+async function generate(){ const planInput=PlanView.start();
   const btn=document.getElementById('btnGenerate');
   btn.disabled=true; btn.textContent='计算中...';
   try{
@@ -277,7 +277,7 @@ async function generate(){
     // 应用显示密度过滤
     if(typeof filterRowsByAge==='function'){ filterRowsByAge(window.getDisplayMode?window.getDisplayMode():'5y60'); }
     applyReserveRowspan();
-  }catch(e){showError('生成出错：'+e.message);}
+  PlanView.finish(planInput); }catch(e){showError('生成出错：'+e.message);}
   btn.disabled=false; btn.textContent='生成利益演示';
 }
 
@@ -541,11 +541,11 @@ setTimeout(()=>{try{generate();}catch(e){console.error('init:',e);}},100);
 
 <style>#xd-disclaimer{position:fixed;left:8px;bottom:6px;max-width:330px;font-size:10.5px;line-height:1.45;color:#94A3B8;background:rgba(255,255,255,.55);padding:4px 8px;border-radius:6px;z-index:50;pointer-events:none;backdrop-filter:blur(2px);}@media(max-width:640px){#xd-disclaimer{max-width:62vw;font-size:9.5px;bottom:4px;left:6px;}}</style>
 <div id="xd-disclaimer">⚠ 本页利益演示基于假设利率测算，演示收益不代表实际收益。分红型产品红利具有不确定性，实际分红以保险公司当年公布为准，具体以保险合同条款为准。</div>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 
 <!-- 统一下载方案：html2canvas 截 #planArea，与中行/宏安一致 -->
 <script>
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   const tbody=document.getElementById('resultBody');
   if(!tbody||!tbody.innerHTML){showToast('请先生成利益演示');return;}
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
@@ -584,14 +584,14 @@ async function downloadImage(){
   window.scrollTo(0,0);
   try{
     const captureW=1200;
-    const captureH=plan.scrollHeight;
+    const captureH=Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv=/MicroMessenger/i.test(navigator.userAgent);
     const maxScale=isWechatEnv?2.5:4;
     const maxCanvasPixels=isWechatEnv?8000000:16000000;
     let captureScale=maxScale;
     if(captureW*captureH*captureScale*captureScale>maxCanvasPixels){captureScale=Math.floor(Math.sqrt(maxCanvasPixels/(captureW*captureH))*10)/10;}
     captureScale=Math.max(1.0,captureScale);
-    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,height:captureH,scrollX:0,scrollY:0,logging:false});
+    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,scrollX:0,scrollY:0,logging:false});
     if(wrap){wrap.style.width=oldWrapWidth;wrap.style.maxWidth=oldWrapMaxWidth;}
     plan.style.width=oldPlanWidth;plan.style.minWidth=oldPlanMinWidth;plan.style.overflow=oldPlanOverflow;plan.style.height=oldPlanHeight;
     if(tableScroll){tableScroll.style.overflow=oldScrollOverflow;tableScroll.style.overflowX=oldScrollOverflowX;tableScroll.style.height=oldScrollHeight;}
@@ -599,15 +599,15 @@ async function downloadImage(){
     window.scrollTo(0,oldScrollTop);
     const filename='宏坤人生理财计划书.png';
     const _blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl=URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
     const isWechatEnv2=/MicroMessenger/i.test(navigator.userAgent);
     if(isWechatEnv2||isMobile){showImagePreview(_blobUrl,filename);showToast('长按图片即可保存到相册');return;}
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close();
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     const a=document.createElement('a');a.href=_blobUrl;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(_blobUrl),3000);

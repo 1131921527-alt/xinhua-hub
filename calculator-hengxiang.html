@@ -125,11 +125,11 @@ body.capturing .key-metrics{display:none !important;}
 
 </style>
 <script src="html2canvas.min.js"></script>
-<script defer src="assets/js/calculator-theme.js"></script>
-</head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
-<div class="calc-cover-banner"><img src="assets/preview/hengxiang-card.jpg" alt="恒享人生"><div class="calc-cover-overlay"><span>恒享人生年金保险</span></div></div>
+
 <div class="wrap">
   <div class="title-bar">
     <h1>恒享人生年金保险 · 利益演示计算器</h1>
@@ -181,7 +181,7 @@ body.capturing .key-metrics{display:none !important;}
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar no-export">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <span class="tip" style="margin:0 0 0 12px;">导出效果图同款版式，含完整演算表</span>
   </div>
 
@@ -247,7 +247,7 @@ function fmt(n){
   return Math.round(n).toLocaleString('zh-CN');
 }
 
-async function generate(){
+async function generate(){ const planInput=PlanView.start();
   const btn=document.getElementById('btnGenerate');
   btn.disabled=true; btn.textContent='计算中...';
   try{
@@ -307,7 +307,7 @@ async function generate(){
     if(typeof filterRowsByAge==='function'){ filterRowsByAge(window.getDisplayMode?window.getDisplayMode():'5y60'); }
     // 填充核心指标卡（满期/累计/年化）——须位于 try 内：years/scale 为 try 块级作用域
     (function(){var km=document.getElementById('keyMetrics');if(!km)return;var ly=years[years.length-1];var ls=ly[8]*scale;var tp=premium*term;document.getElementById('kmMaturity').textContent=fmt(ls);document.getElementById('kmCum').textContent=fmt(ls-tp);document.getElementById('kmRate').textContent=((ls-tp)/(tp*years.length)*100).toFixed(2)+'%';})();
-  }catch(e){showError('生成出错：'+e.message);}
+  PlanView.finish(planInput); }catch(e){showError('生成出错：'+e.message);}
   btn.disabled=false; btn.textContent='生成利益演示';
 }
 
@@ -524,11 +524,11 @@ function showImagePreview(url, fn){
 try{generate();}catch(e){console.error('init:',e);var _b=document.getElementById('btnGenerate');if(_b){_b.disabled=false;_b.textContent='生成利益演示';}}
 </script>
 
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 
 <!-- 统一下载方案：html2canvas 截 #planArea，与中行/宏安一致 -->
 <script>
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   const tbody=document.getElementById('resultBody');
   if(!tbody||!tbody.innerHTML){showToast('请先生成利益演示');return;}
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
@@ -577,25 +577,25 @@ async function downloadImage(){
       }
     })();
     const captureW=plan.offsetWidth||1200;
-    const captureH=plan.scrollHeight;
+    const captureH=Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv=/MicroMessenger/i.test(navigator.userAgent);
     const maxCanvasPixels=isWechatEnv?8000000:16000000;
     let captureScale=2;
     if(captureW*captureH*captureScale*captureScale>maxCanvasPixels){captureScale=Math.floor(Math.sqrt(maxCanvasPixels/(captureW*captureH))*10)/10;}
     captureScale=Math.max(1.0,captureScale);
-    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,height:captureH,scrollX:0,scrollY:0,logging:false});
+    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,scrollX:0,scrollY:0,logging:false});
     window.scrollTo(0,oldScrollTop);
     const filename='恒享人生理财计划书.png';
     const _blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl=URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
     const isWechatEnv2=/MicroMessenger/i.test(navigator.userAgent);
     if(isWechatEnv2||isMobile){showImagePreview(_blobUrl,filename);showToast('长按图片即可保存到相册');return;}
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close();
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     const a=document.createElement('a');a.href=_blobUrl;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(_blobUrl),3000);

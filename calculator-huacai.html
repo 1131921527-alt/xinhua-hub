@@ -101,14 +101,14 @@ tbody tr.row-5y:hover,tbody tr.row-last:hover{filter:brightness(.97);}
 </style>
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
-<script defer src="assets/js/calculator-theme.js"></script>
-</head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
 <div class="wrap">
   <div class="title-bar">
     <h1>华彩鎏金年金保险（分红型）· 利益演示计算器</h1>
-    <p>新华保险 · 分红型年金。输入被保人信息，自动演算各保单年度关爱金、满期金、现金价值、红利等利益。</p>
+    <p>新华保险 · 分红型年金。选择年龄等参数，自动演算各保单年度关爱金、满期金、现金价值、红利等利益。</p>
   </div>
 
   <div class="card">
@@ -136,14 +136,6 @@ tbody tr.row-5y:hover,tbody tr.row-last:hover{filter:brightness(.97);}
       <div class="field">
         <label>年交保费（元）</label>
         <input id="premium" type="number" value="1000000" min="1000" step="1000">
-      </div>
-      <div class="field">
-        <label>被保人姓名</label>
-        <input id="insuredName" type="text" value="小新">
-      </div>
-      <div class="field">
-        <label>联系电话</label>
-        <input id="phone" type="text" value="18001120000">
       </div>
       <div class="field">
         <label>个人养老金账户</label>
@@ -176,7 +168,7 @@ tbody tr.row-5y:hover,tbody tr.row-last:hover{filter:brightness(.97);}
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar no-export">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <button class="btn btn-dl-secondary" onclick="copyTable()">复制表格数据</button>
     <span class="tip">导出计划书含公司介绍+产品简介+完整演算表</span>
   </div>
@@ -240,7 +232,7 @@ tbody tr.row-5y:hover,tbody tr.row-last:hover{filter:brightness(.97);}
 // 字段：gender / age / term / year / prem / cum_prem / annuity / annuity_cum / maturity / death / cv / guar_annual_div / div_annual / div_cum
 // 说明：演示累积红利(div_cum)取自全表「演示累积红利」列(累积生息)；生存总利益=现金价值+累积红利+累计年金，身故总利益=max(身故金,现金价值+累计年金)+累积红利
 let HC_DATA = null;
-fetch('data_huacai.json').then(r => r.json()).then(d => { HC_DATA = d; if (typeof generate === 'function') generate(); });
+fetch('data_huacai.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{HC_DATA=d;if(typeof generate==='function')generate()}).catch(()=>{const show=()=>{const msg=document.getElementById('errorMsg');msg.textContent='产品资料载入失败，请检查网络并刷新页面。';msg.classList.add('show')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()});
 
 
 let currentGender = 1;
@@ -269,7 +261,7 @@ function fmt(n) {
 }
 
 // Main generate function
-async function generate() {
+async function generate() { const planInput=PlanView.start(); if(!HC_DATA){return;}
   const btn = document.getElementById('btnGenerate');
   btn.disabled = true; btn.textContent = '计算中...';
 
@@ -277,8 +269,6 @@ async function generate() {
     const age = parseInt(document.getElementById('age').value);
     const term = parseInt(document.getElementById('term').value);
     const premium = parseInt(document.getElementById('premium').value);
-    const insuredName = document.getElementById('insuredName').value.trim() || 'vip';
-    const phone = document.getElementById('phone').value.trim() || '18001120000';
     const pensionAccount = document.getElementById('pensionAccount').value;
     const dividendMode = document.getElementById('dividendMode').value;
     const dividendRate = parseFloat(document.getElementById('dividendRate').value) || 2.5;
@@ -346,13 +336,13 @@ async function generate() {
       // 左侧竖排标签
       let sideLabelCell = '';
       if (yr === 1) {
-        sideLabelCell = `<td class="side-label" rowspan="${paymentYears}">不再缴费</td>`;
+        sideLabelCell = `<td class="side-label" rowspan="${paymentYears}">交费期</td>`;
       } else if (yr === paymentYears + 1) {
         const longTermRowspan = totalYears - paymentYears;
-        sideLabelCell = `<td class="side-label" rowspan="${longTermRowspan}">长期收益<br>安全稳健<br>条款明确</td>`;
+        sideLabelCell = `<td class="side-label" rowspan="${longTermRowspan}">交费期满</td>`;
       }
 
-      html += `<tr class="${rowClass}">
+      html += `<tr data-age="${currentAge}" class="${rowClass}">
         ${sideLabelCell}
         <td class="col-num">${yr}</td>
         <td>${currentAge}</td>
@@ -378,7 +368,7 @@ async function generate() {
   } finally {
     btn.disabled = false; btn.textContent = '生成利益演示';
   }
-}
+PlanView.finish(planInput); }
 
 // 显示密度切换：先执行行过滤
 function applyDisplayMode(mode){
@@ -386,14 +376,16 @@ function applyDisplayMode(mode){
 }
 
 // Copy table
-function copyTable() {
+function copyTable() { if(!PlanView.ready())return;
   const tbody = document.getElementById('resultBody');
   if (!tbody || !tbody.innerHTML) { showToast('请先生成利益演示'); return; }
   let text = '保单年度\t年龄\t当年保险费\t累计保险费\t关爱金/年金\t累计关爱金/年金\t满期生存保险金\t身故保险金\t现金价值\t累积红利\t生存总利益(红利)\t身故总利益(红利)\n';
   tbody.querySelectorAll('tr').forEach(row => {
-    const vals = Array.from(row.querySelectorAll('td')).map(c=>c.textContent.trim());
+    if(row.style.display==='none'||row.hidden)return;
+    const vals = Array.from(row.querySelectorAll('td:not(.side-label)')).map(c=>c.textContent.trim());
     text += vals.join('\t') + '\n';
   });
+  if(!navigator.clipboard){showToast('暂不支持复制，请长按选择表格');return;}
   navigator.clipboard.writeText(text).then(()=>showToast('表格数据已复制到剪贴板')).catch(()=>showToast('复制失败'));
 }
 
@@ -410,11 +402,11 @@ document.getElementById('age').addEventListener('keydown', e=>{if(e.key==='Enter
 // Auto-generate on page load
 setTimeout(()=>{try{generate();}catch(e){console.error('init:',e);}},100);
 </script>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 
 <!-- 统一下载方案：html2canvas 截 #planArea，与中行/宏安一致 -->
 <script>
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   const tbody=document.getElementById('resultBody');
   if(!tbody||!tbody.innerHTML){showToast('请先生成利益演示');return;}
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
@@ -453,14 +445,14 @@ async function downloadImage(){
   window.scrollTo(0,0);
   try{
     const captureW=1200;
-    const captureH=plan.scrollHeight;
+    const captureH=Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv=/MicroMessenger/i.test(navigator.userAgent);
     const maxScale=isWechatEnv?2.5:4;
     const maxCanvasPixels=isWechatEnv?8000000:16000000;
     let captureScale=maxScale;
     if(captureW*captureH*captureScale*captureScale>maxCanvasPixels){captureScale=Math.floor(Math.sqrt(maxCanvasPixels/(captureW*captureH))*10)/10;}
     captureScale=Math.max(1.0,captureScale);
-    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,height:captureH,scrollX:0,scrollY:0,logging:false});
+    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,scrollX:0,scrollY:0,logging:false});
     if(wrap){wrap.style.width=oldWrapWidth;wrap.style.maxWidth=oldWrapMaxWidth;}
     plan.style.width=oldPlanWidth;plan.style.minWidth=oldPlanMinWidth;plan.style.overflow=oldPlanOverflow;plan.style.height=oldPlanHeight;
     if(tableScroll){tableScroll.style.overflow=oldScrollOverflow;tableScroll.style.overflowX=oldScrollOverflowX;tableScroll.style.height=oldScrollHeight;}
@@ -468,15 +460,15 @@ async function downloadImage(){
     window.scrollTo(0,oldScrollTop);
     const filename='华彩理财计划书.png';
     const _blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl=URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
     const isWechatEnv2=/MicroMessenger/i.test(navigator.userAgent);
     if(isWechatEnv2||isMobile){showImagePreview(_blobUrl,filename);showToast('长按图片即可保存到相册');return;}
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close();
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     const a=document.createElement('a');a.href=_blobUrl;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(_blobUrl),3000);

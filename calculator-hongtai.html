@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/calc-common.css">
@@ -101,8 +101,8 @@
 <script src="html2canvas.min.js"></script>
 <script src="product-rules.js"></script>
 <script src="assets/js/hongtai-engine.js"></script>
-<script defer src="assets/js/calculator-theme.js"></script>
-<script src="assets/js/calculator-reserve.js?v=20261111"></script></head>
+<script defer src="assets/js/calculator-theme.js?v=hub-1224f"></script>
+<script src="assets/js/calculator-reserve.js?v=20261111"></script><script src="assets/js/plan-view.js?v=hub-1224f"></script></head>
 <body>
 <a class="calc-back-bar" href="index.html"><span class="arrow">←</span> 返回资料库</a>
 <div class="wrap">
@@ -158,7 +158,7 @@
   <div class="err" id="errorMsg"></div>
 
   <div class="dl-bar no-export">
-    <button class="btn btn-dl" onclick="downloadImage()">下载理财计划书图片</button>
+    <button class="btn btn-dl" onclick="downloadImage()">下载高清图片</button>
     <span class="tip" style="margin:0 0 0 12px;">导出计划书含公司介绍+产品亮点+完整演算表</span>
   </div>
 
@@ -217,7 +217,7 @@
 <div class="overlay" id="loadingOverlay"><div>生成中...</div></div>
 <div class="toast" id="toast"></div>
 
-<script>let HONGTAI_DATA=null;fetch('data_hongtai.json').then(r=>r.json()).then(d=>{HONGTAI_DATA=d;if(typeof generate==='function')generate();});</script>
+<script>let HONGTAI_DATA=null;fetch('data_hongtai.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{HONGTAI_DATA=d;if(typeof generate==='function')generate()}).catch(()=>{const show=()=>{const msg=document.getElementById('errorMsg');msg.textContent='产品资料载入失败，请检查网络并刷新页面。';msg.classList.add('show')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()});</script>
 <script>
 let currentGender = 1; // 默认女
 
@@ -253,7 +253,7 @@ function applyHongtaiRows(mode){
   rows.forEach((row,index)=>{const year=Number(row.cells[0].textContent);row.style.display=year<=25||year%5===0||index===rows.length-1?'':'none';});CalculatorReserve.merge(document.getElementById('resultBody'));
 }
 
-async function generate(){
+async function generate(){ const planInput=PlanView.start(); if(!HONGTAI_DATA){return;}
   const btn=document.getElementById('btnGenerate');
   btn.disabled=true; btn.textContent='计算中...';
   try{
@@ -341,7 +341,7 @@ async function generate(){
     });
     // 应用显示密度过滤
     applyHongtaiRows(document.getElementById('displayMode').value);CalculatorReserve.merge(body);
-  }catch(e){showError('生成出错：'+e.message);}
+  document.getElementById('errorMsg').classList.remove('show'); PlanView.finish(planInput); }catch(e){showError('生成出错：'+e.message);}
   btn.disabled=false; btn.textContent='生成利益演示';
 }
 
@@ -621,11 +621,11 @@ try{generate();}catch(e){console.error('init:',e);showError('初始化出错：'
 
 <style>#xd-disclaimer{position:fixed;left:8px;bottom:6px;max-width:330px;font-size:10.5px;line-height:1.45;color:#94A3B8;background:rgba(255,255,255,.55);padding:4px 8px;border-radius:6px;z-index:50;pointer-events:none;backdrop-filter:blur(2px);}@media(max-width:640px){#xd-disclaimer{max-width:62vw;font-size:9.5px;bottom:4px;left:6px;}}</style>
 <div id="xd-disclaimer">⚠ 本页利益演示基于假设利率测算，演示收益不代表实际收益。分红型产品红利具有不确定性，实际分红以保险公司当年公布为准，具体以保险合同条款为准。</div>
-<script src="ai-planner.js"></script>
+<script src="ai-planner.js?v=hub-1224f"></script>
 
 <!-- 统一下载方案：html2canvas 截 #planArea，与中行/宏安一致 -->
 <script>
-async function downloadImage(){
+async function downloadImage(){ return PlanView.exportImage(savePlanImage); } async function savePlanImage(isCurrent){
   const tbody=document.getElementById('resultBody');
   if(!tbody||!tbody.innerHTML){showToast('请先生成利益演示');return;}
   // 【统一下载逻辑】预先取文件句柄：必须在用户手势内同步调用，
@@ -664,14 +664,14 @@ async function downloadImage(){
   window.scrollTo(0,0);
   try{
     const captureW=1200;
-    const captureH=plan.scrollHeight;
+    const captureH=Math.ceil(plan.scrollHeight * (window.innerWidth < 768 ? 1.15 : 1));
     const isWechatEnv=/MicroMessenger/i.test(navigator.userAgent);
     const maxScale=isWechatEnv?2.5:4;
     const maxCanvasPixels=isWechatEnv?8000000:16000000;
     let captureScale=maxScale;
     if(captureW*captureH*captureScale*captureScale>maxCanvasPixels){captureScale=Math.floor(Math.sqrt(maxCanvasPixels/(captureW*captureH))*10)/10;}
     captureScale=Math.max(1.0,captureScale);
-    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,height:captureH,scrollX:0,scrollY:0,logging:false});
+    const canvas=await html2canvas(plan,{scale:captureScale,backgroundColor:'#fff',useCORS:true,windowWidth:captureW,windowHeight:captureH+100,width:captureW,scrollX:0,scrollY:0,logging:false});
     if(wrap){wrap.style.width=oldWrapWidth;wrap.style.maxWidth=oldWrapMaxWidth;}
     plan.style.width=oldPlanWidth;plan.style.minWidth=oldPlanMinWidth;plan.style.overflow=oldPlanOverflow;plan.style.height=oldPlanHeight;
     if(tableScroll){tableScroll.style.overflow=oldScrollOverflow;tableScroll.style.overflowX=oldScrollOverflowX;tableScroll.style.height=oldScrollHeight;}
@@ -679,15 +679,15 @@ async function downloadImage(){
     window.scrollTo(0,oldScrollTop);
     const filename='宏泰世家理财计划书.png';
     const _blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const _blobUrl=URL.createObjectURL(_blob);
+    if(!isCurrent())return; if(!_blob)throw Error('无法生成图片'); const _blobUrl=URL.createObjectURL(_blob);
     const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
     const isWechatEnv2=/MicroMessenger/i.test(navigator.userAgent);
     if(isWechatEnv2||isMobile){showImagePreview(_blobUrl,filename);showToast('长按图片即可保存到相册');return;}
     if(_fileHandle){
       try{
-        const w = await _fileHandle.createWritable(); await w.write(_blob); await w.close();
+        if(!await PlanView.writeImage(_fileHandle,_blob,isCurrent)){URL.revokeObjectURL(_blobUrl);return;} URL.revokeObjectURL(_blobUrl);
         return;
-      }catch(e){ /* 写入失败则继续走下方传统下载兜底 */ }
+      }catch(e){ if(!isCurrent()){URL.revokeObjectURL(_blobUrl);return;} }
     }
     const a=document.createElement('a');a.href=_blobUrl;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(_blobUrl),3000);

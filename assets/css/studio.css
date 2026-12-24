@@ -1,0 +1,80 @@
+/* Control surface only. Exported benefits use the product's own table. */
+@media screen{
+html[data-calc-theme] body:not(.capturing){background:#f3f5f4;color:#1d3647}
+html .calc-color-picker{margin:6px auto 14px;padding:8px 12px;gap:10px;border-radius:5px;border-color:#d3dedd;font-weight:500}
+html .calc-color-picker label{min-height:41px;border-radius:4px}
+html .calc-color-picker label:has(input:checked){color:var(--calc-deep);background:var(--calc-soft)}
+html .calc-color-picker select{min-height:44px;margin-left:auto;background:white;color:#223d50}
+html body:not(.capturing) :is(.back-link,.calc-back-bar,main>a[href="index.html"]){display:inline-flex;align-items:center;color:var(--calc-deep)!important;background:transparent!important;padding:7px 4px;min-height:44px;font-size:15px;text-decoration:none}
+html body:not(.capturing) :is(.header,.calc-header):has(.back-link){background:white;color:var(--calc-deep);box-shadow:none}
+html body:not(.capturing) :is(.header,.calc-header):has(.back-link) :is(p,h1,h2){color:inherit}
+html body:not(.capturing) :is(.field,.form-group,.mc-form) :is(input:not([type=radio],[type=checkbox]),select){box-sizing:border-box;min-height:46px;max-width:100%;border-radius:5px;background:#fff;border:1px solid #b8c9cb;color:#203c4f;font-size:16px;padding:10px}
+html body:not(.capturing) :is(.buttons,.actions,.btn-group,.form-actions) button{min-height:46px;line-height:1.4;border-radius:5px;box-shadow:none}
+html body button,html body select{cursor:pointer}
+html .mc-form{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-color:#ccd9da;border-radius:6px}
+html .mc-form label{min-width:0;font-size:15px;gap:5px;font-weight:500}
+html .mc-form [hidden],html .age-choice[hidden]{display:none!important}
+html .mc-form label:has(#display,#mode){grid-column:span 2}
+html body[data-product] .mc-form label:has(input[readonly]){grid-column:1/-1;display:block;color:#506779}
+html body[data-product] .mc-form input[readonly]{padding:0 0 0 10px;min-height:26px;width:calc(100% - 95px);font-size:14px;border:0;background:transparent}
+html .mc-actions{gap:8px}
+html .mc-spec{display:none}
+html body:not(.capturing) :is(.title-bar,.input-card,.card){border-radius:5px;box-shadow:none}
+html body:not(.capturing) .title-bar{background:var(--calc-deep);padding:18px}
+html body:not(.capturing) :is(.gender-btn,.rate-btn,.bonus-btn){min-height:44px;align-content:center;border-radius:5px}
+html body:not(.capturing) .btn{min-height:46px}
+html body:not(.capturing) :is(.btn,.btn-gen,.btn-download){border-radius:5px;box-shadow:none}
+html body:not(.capturing) :is(.field,.form-group) label{font-size:15px}
+html body:not(.capturing) .calc-back-bar{margin:0}
+html body[data-product] .mc-actions button:not(#generate,#download){background:white!important;color:var(--calc-deep)!important}
+html .mc-actions button{background:white;border:1px solid #bacacc;color:var(--calc-deep);font-weight:600;border-radius:5px;padding:10px 14px;box-shadow:none}
+html body[data-product] .mc-actions #generate{color:var(--calc-deep)!important;border-color:var(--calc-main);background:var(--calc-soft);font-size:16px}
+html .mc-actions #download{box-shadow:none;border-color:var(--calc-main);background:var(--calc-main);font-size:16px;color:white}
+html .mc-actions button:hover:not([disabled]){outline:2px solid var(--calc-main);outline-offset:1px}
+html .mc-verification,html .mc-rule{background:white;border-left:2px solid #ac905d}
+html .mc-files{display:flex;gap:10px;flex-wrap:wrap}
+html .mc-files a{font-size:15px;min-height:43px}
+html .cc-panel{border-radius:5px}
+html .cc-list li{border-radius:4px}
+html .cc-panel :is(button,select){min-height:42px}
+html .cc-panel input[type=checkbox]{min-width:19px;min-height:19px;vertical-align:middle;accent-color:var(--calc-main)}
+html .mc-form input,html .mc-form select{font-weight:400}
+html :is(button,input,select,a,summary):focus-visible{outline:3px solid #b68232;outline-offset:3px}
+html .age-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:15px;color:var(--calc-deep)}
+html .age-choice select{width:auto;min-height:44px;background:white;border:1px solid #b7c8ce;padding:6px;color:inherit;font-size:16px}
+
+@media(max-width:790px){
+ html .calc-color-picker{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:7px;padding:9px}
+ html .calc-color-picker small,html .calc-color-picker>strong,html .calc-color-picker>b{display:none}
+ html .calc-color-picker i{display:none}
+ html .calc-color-picker label{padding:4px 7px}
+ html .calc-color-picker select{min-width:0;width:100%;font-size:14px!important}
+ html .mc-form{padding:13px;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}
+ #form.mc-form label:has(input[readonly]),html .mc-form label:has(:is(#mode,#pension,#start-age,#accumulation-rate)){grid-column:1/-1}
+ html .mc-form label{font-size:14px}
+ html .mc-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ html .mc-actions button{grid-column:span 3;padding:10px 2px;min-height:46px;font-size:15px}
+ html .mc-actions button[data-export]{grid-column:span 2;font-size:14px}
+ html .mc-actions button[data-rate-toggle]:only-of-type,html .mc-actions button:nth-child(6):last-child{grid-column:1/-1}
+ html .cc-list{grid-template-columns:minmax(0,1fr)}
+ html .cc-list li{flex-wrap:wrap;min-width:0;gap:6px}
+ html .cc-list li>label:first-child{min-width:94px}
+ html .cc-list li>label:nth-child(2){font-size:14px}
+ html .cc-list button{min-width:36px}
+ html #plan.mc-plan h2{font-size:21px}
+ html body[data-product] main{padding:0 12px 14px}
+ html body[data-product] header h1{font-size:23px;line-height:1.5;margin:2px 0 14px}
+ html body[data-product] #status{font-size:15px}
+}
+body.needs-plan :is(#planArea,#onePreviewFrame,#keyMetrics),#viewModeBtn[hidden],#plan-state:empty{display:none!important}
+#plan-state{color:#754618;font-size:16px;margin:14px auto;text-align:center}
+html select.years-select{max-width:100%;display:block;min-height:46px;padding:9px 12px;border:1px solid #a3bac4;background:#fff;border-radius:5px;font-size:16px;color:var(--calc-deep)}
+@media print{.no-export,#plan-state{display:none!important}}
+@media screen{
+html body #xd-disclaimer{position:static!important;max-width:none!important;margin:18px auto!important;background:#fff!important;color:#4c6172!important;font-size:14px!important;padding:12px!important}
+html body .calc-cover-banner{display:flex;min-height:0;height:auto;background:transparent!important;padding:0 12px;overflow:visible}
+html body .calc-cover-banner>img{display:none}
+html body .calc-cover-banner .calc-cover-overlay{position:static;background:none;display:block;padding:6px 0 14px}
+html body .calc-cover-banner .calc-cover-overlay span{font-size:22px;color:var(--calc-deep);text-shadow:none;line-height:1.4}
+}
+}
