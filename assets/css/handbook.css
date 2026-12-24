@@ -121,6 +121,7 @@ body.reading{margin:0;line-height:1.8;background:#f5f6f4;font-family:"PingFang S
 @media screen{
 .reference.question .copy-btn{position:static;display:block;min-height:44px;padding:8px 16px;margin:12px 0 0 auto;color:#244e62;font-size:15px;line-height:1.4;background:white;border:1px solid #c7d6da;border-radius:5px}
 .reference.question .obj .oa{padding:14px 18px}
+.reference.question .hxe-launch{position:relative!important;top:auto!important;z-index:5!important}
 .reference #qnavFab{position:sticky;top:0;z-index:60;margin:auto;max-width:830px;display:flex;gap:10px;background:#f6f7f6;align-items:center;padding:5px 12px;justify-content:space-between;border-bottom:1px solid #cfdbde}
 .reference.question #qnavFab button{display:flex;align-items:center;justify-content:center;width:auto!important;padding:8px 15px!important;box-shadow:none!important;min-height:44px;height:auto!important;border-radius:5px;background:none!important;border:1px solid #c3d2d7;color:#1f4f60;font-size:15px;cursor:pointer}
 .reference.clause .topbar{flex-wrap:wrap;gap:6px;padding:7px max(10px,calc(50% - 406px));background:#193f50}

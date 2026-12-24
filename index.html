@@ -1094,7 +1094,7 @@
 
 </style>
 <link rel="stylesheet" href="assets/css/hub3.css?v=2412a">
-<link rel="stylesheet" href="assets/css/desk.css?v=hub-1224f">
+<link rel="stylesheet" href="assets/css/desk.css?v=hub-1224g">
 </head>
 <body class="home3">
 <header class="hub" id="hub3">
@@ -1123,7 +1123,7 @@
   <div id="channel-panels"></div>
 </header>
 <noscript>请启用 JavaScript 使用搜索和测算，报告仍可直接预览或下载。</noscript>
-<script defer src="assets/js/hub3.js?v=hub-1224f"></script>
+<script defer src="assets/js/hub3.js?v=hub-1224g"></script>
 
 <details class="ap-section"><summary>按投保信息快速生成计划书</summary>
 
@@ -1399,22 +1399,44 @@ function showToast(msg) {
 
 async function loadData() {
   const content = document.getElementById('content');
-  const timeoutMs = 8000;
-  const timeoutId = setTimeout(() => {
-    content.innerHTML = '<div class="empty"><div class="empty-icon">⏳</div><p>加载较慢，请检查网络后刷新重试</p></div>';
-  }, timeoutMs);
+  const products = document.getElementById('pdGrid');
+  if (products.getAttribute('aria-busy') === 'true') return;
+  const request = new AbortController();
+  const timer = setTimeout(() => request.abort(), 15000);
+  products.setAttribute('aria-busy','true');
+  function feedback(failed) {
+    for (const area of [products, content]) {
+      const status = document.createElement(failed?'button':'div');
+      status.className = 'data-status';
+      if (failed) {
+        status.type = 'button';
+        status.textContent = '目录加载失败，点此重试';
+        status.addEventListener('click', loadData);
+      } else {
+        status.setAttribute('role','status');
+        status.textContent = '正在加载目录…';
+      }
+      area.replaceChildren(status);
+    }
+    window.dispatchEvent(new Event('hub-ready'));
+  }
+  feedback(false);
   try {
-    const res = await fetch('data.json');
-    clearTimeout(timeoutId);
-    if (!res.ok) throw new Error('fetch failed: ' + res.status);
-    DATA = await res.json();
+    const res = await fetch('data.json', {signal:request.signal,cache:'no-cache'});
+    if (!res.ok) throw Error('catalog');
+    const data = await res.json();
+    if (!Array.isArray(data?.categories) || !data.categories.some(c=>c.id==='product-calculators' && c.items?.length)) throw Error('catalog');
+    DATA = data;
     renderTabs();
     renderContent();
     renderProductCards();
     window.dispatchEvent(new Event('hub-ready'));
-  } catch (e) {
-    clearTimeout(timeoutId);
-    content.innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><p>数据加载失败，请刷新重试</p></div>';
+  } catch {
+    DATA = null;
+    feedback(true);
+  } finally {
+    clearTimeout(timer);
+    products.setAttribute('aria-busy','false');
   }
 }
 

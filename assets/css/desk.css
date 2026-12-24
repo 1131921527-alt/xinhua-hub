@@ -93,3 +93,5 @@ body.home3 .ap-section summary,.home3 #historySection summary{padding:12px 0;col
 .home3 #tabs .tab{padding:6px 10px}
 }
 @media print{.home3 #hub3 :is(.quick,nav,.line,#channel-panels),.home3 .footer{display:none}}
+.home3 .data-status{grid-column:1/-1;display:block;width:100%;border:0;min-height:52px;padding:12px;background:white;color:#304e61;font:16px/1.6 "Microsoft YaHei",sans-serif;text-align:center}
+.home3 button.data-status{cursor:pointer;text-decoration:underline;text-underline-offset:4px}

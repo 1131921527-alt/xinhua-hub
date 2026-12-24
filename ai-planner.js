@@ -5,6 +5,12 @@
   // This legacy two-layout page loads the form before its deferred UI.
   // Keep the inline save action unavailable until both its view and its data are ready.
   if (location.pathname.endsWith('/calculator-yingmanxin.html')) {
+    if (!document.querySelector('link[rel~="icon"]')) {
+      const icon = document.createElement('link');
+      icon.rel = 'icon';
+      icon.href = 'favicon.ico';
+      document.head.append(icon);
+    }
     const selector = '.dl-bar .btn-dl';
     function pause(message) {
       const save = document.querySelector(selector);

@@ -31,9 +31,8 @@ if(home){
    const q=field.value.trim().toLowerCase()
    results.replaceChildren()
    if(!q)return
-   if(!DATA){results.textContent='正在加载资料…';return}
    const seen=new Set(),extra=[{id:'reports',name:'报告',items:titles.map((name,i)=>({name:i?'新华保险分红实力报告':name,url:routes[i],description:i?'新华保险分红专题汇报 历史分红':'新华保险公司介绍 主要股东'}))}]
-   for(const cat of [...extra,...DATA.categories])for(const item of cat.items){
+   for(const cat of [...extra,...(DATA?.categories || [])])for(const item of cat.items){
      if(!item.url||seen.has(item.url)||cat.id==='company-intro')continue
      if(!q.split(/\s+/).every(k=>[item.name,item.description,cat.name].join(' ').toLowerCase().includes(k)))continue
      const url=new URL(item.url,location.href)
@@ -50,7 +49,16 @@ if(home){
      a.append(kind,item.name)
      results.append(a)
    }
-   if(!seen.size)results.textContent='未找到资料，请缩短关键词或检查产品版本。'
+   if(!DATA && !seen.size){
+     if($('#pdGrid button.data-status')){
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.className='data-status'
+       retry.textContent='目录加载失败，点此重试'
+       retry.onclick=loadData
+       results.append(retry)
+     }else results.textContent='正在加载目录…'
+   }else if(!seen.size)results.textContent='未找到资料，请缩短关键词或检查产品版本。'
  }
  field.oninput=find
  window.addEventListener('hub-ready',find)
