@@ -132,6 +132,11 @@
         shakeInput();
         return;
       }
+      // 先识别已退市版本，避免按“宏安”简称误用普通版测算。
+      if (/宏安(?:世家)?安悦|hongananyue/i.test(raw.replace(/[\s·（）()【】「」_-]/g, ''))) {
+        showPlannerError('宏安世家安悦版已下架，不再提供新单测算。');
+        return;
+      }
       var result = parseInput(raw);
       if (!result.product) {
         showPlannerError('无法识别产品名称，请使用：宏安/宏御/宏泰/宏愿/华彩/宏坤/恒享/福盛');

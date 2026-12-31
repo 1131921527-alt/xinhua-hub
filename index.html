@@ -1422,12 +1422,16 @@ async function loadData() {
   }
   feedback(false);
   try {
-    const res = await fetch('data.json?v=20261225-1', {signal:request.signal,cache:'no-cache'});
+    const res = await fetch('data.json?v=20261231-1', {signal:request.signal,cache:'no-cache'});
     if (!res.ok) throw Error('catalog');
     const data = await res.json();
     if (!Array.isArray(data?.categories) || !data.categories.some(c=>c.id==='product-calculators' && c.items?.length)) throw Error('catalog');
     // 对旧目录缓存同样应用暂停规则，搜索和两个资料视图共用同一份数据。
     data.categories = data.categories.filter(c => c.id !== 'contracts');
+    // 兼容仍含已下架演算器的旧目录，首页和搜索均不再展示。
+    for (const category of data.categories) {
+      if (category.items) category.items = category.items.filter(item => item.url !== 'calculator-hongan-anyue.html');
+    }
     DATA = data;
     renderTabs();
     renderContent();
@@ -1845,7 +1849,7 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLi
 // Init
 loadData();
 </script>
-<script src="ai-planner.js?v=hub-1224f"></script>
+<script src="ai-planner.js?v=hub-1231a"></script>
 
 </body>
 </html>

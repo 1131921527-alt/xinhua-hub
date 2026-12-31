@@ -1,10 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-10",
-  "preferredOrder": ["yingmanxin", "hongyu-anyue", "hongan-anyue", "hongda-jintai"],
+  "updatedAt": "2026-12-31",
+  "preferredOrder": ["yingmanxin", "hongyu-anyue", "hongda-jintai"],
+  "historicalProducts": [
+    {"productId":"hongan-anyue","name":"宏安世家安悦版终身寿险（分红型）","version":"安悦版","channel":"pending","channelNote":"产品规则来源明确，银行实际准入未确认","sourceId":"SRC-20261109-001","data":"assets/data/hongan-anyue.json","calculator":"calculator-hongan-anyue.html","status":"confirmed","branches":["accumulation","paidup"],"defaultMode":"paidup","scope":"未发生减保","excelRecalculation":{"engine":"Microsoft Excel 12.0","inputs":30,"branches":60,"result":"passed"},"accuracy":"partially_verified","sampleId":"TEST-HONGAN-ANYUE-F72-LUMP-100W-001","salesStatus":"retired","retiredAt":"2026-12-28T00:00:00+08:00","notice":"https://static-cdn.newchinalife.com/ncl/pdf/20261227/40e69def-f6ad-4f63-a9df-9e3d80525021.pdf"}
+  ],
   "products": [
     {"productId":"hongyu-anyue","name":"宏御世家安悦版终身寿险（分红型）","version":"安悦版","channel":"pending","channelNote":"本次Excel未提供可证明中行/招行实际准入的正式渠道表，不复制到任何银行矩阵","sourceId":"SRC-20261109-002","data":"assets/data/hongyu-anyue.json","calculator":"calculator-hongyu-anyue.html","status":"confirmed","branches":["accumulation","paidup"],"defaultMode":"paidup","scope":"未发生减保","excelRecalculation":{"engine":"Microsoft Excel 12.0","inputs":30,"branches":60,"result":"passed"},"accuracy":"partially_verified","sampleId":"TEST-HONGYU-ANYUE-M47-PAY3-350W-001"},
-    {"productId":"hongan-anyue","name":"宏安世家安悦版终身寿险（分红型）","version":"安悦版","channel":"pending","channelNote":"产品规则来源明确，银行实际准入未确认","sourceId":"SRC-20261109-001","data":"assets/data/hongan-anyue.json","calculator":"calculator-hongan-anyue.html","status":"confirmed","branches":["accumulation","paidup"],"defaultMode":"paidup","scope":"未发生减保","excelRecalculation":{"engine":"Microsoft Excel 12.0","inputs":30,"branches":60,"result":"passed"},"accuracy":"partially_verified","sampleId":"TEST-HONGAN-ANYUE-F72-LUMP-100W-001"},
     {"productId":"hongda-jintai","name":"宏达人生锦泰版年金保险（分红型）","version":"锦泰版","channel":"pending","channelNote":"非个养与个人养老金规则分开；银行渠道准入未确认","sourceId":"SRC-20261109-003","data":"assets/data/hongda-jintai.json","calculator":"calculator-hongda-jintai.html","status":"confirmed","branches":["accumulation"],"defaultMode":"accumulation","scope":"累积生息","excelRecalculation":{"engine":"Microsoft Excel 12.0","inputs":30,"branches":30,"result":"passed"},"accuracy":"partially_verified","sampleId":"TEST-HONGDA-JINTAI-F45-PAY3-10W-ACC25-001"}
   ],
   "importWorkflow":["read_original","classify_sheets","trace_dependencies","candidate_mapping","sample_recalculation","human_confirmation","build_calculator","export_qa","publish_confirmed"],
