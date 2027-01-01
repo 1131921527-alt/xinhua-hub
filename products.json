@@ -45,7 +45,10 @@
         {"q": "和宏御区别？", "a": "同系列不同定位，具体以条款/计划书为准，可在演算器并排对比。"},
         {"q": "储备期多久？", "a": "前5年为储备期。"}
       ],
-      "calculator": "calculator-hongan.html"
+      "salesStatus": "retired",
+      "notice": "https://static-cdn.newchinalife.com/ncl/pdf/20261217/19c28220-9a4c-40e7-9a04-5fb4825d3ade.pdf",
+      "historicalPage": "calculator-hongan.html",
+      "calculator": null
     },
     {
       "id": "hongtai",
@@ -115,7 +118,10 @@
         {"q": "储备期后为什么显示「-」？", "a": "养老年金以约定领取金额为准，不展示收益率。"},
         {"q": "领取方式？", "a": "可选月领/年领，按投保约定。"}
       ],
-      "calculator": "calculator-hongkun.html"
+      "salesStatus": "retired",
+      "notice": "https://static-cdn.newchinalife.com/ncl/pdf/20260630/799922e3-e4a4-4a63-b666-394a88abe3d9.pdf",
+      "historicalPage": "calculator-hongkun.html",
+      "calculator": null
     },
     {
       "id": "fusheng",

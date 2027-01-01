@@ -51,7 +51,6 @@
   //   payMode   交费方式（N年交）      → 对应 id=payMode 的 select
   //   annuityAge 年金起领年龄（N岁起领）→ 对应 id=annuityAge 的 select
   var PRODUCTS = [
-    { names: ['宏安','宏安世家','s10'], file: 'calculator-hongan.html', label: '宏安世家', category: '分红型终身寿险', params: ['term'] },
     { names: ['宏御','宏御世家','s11'], file: 'calculator-hongyu.html', label: '宏御世家', category: '分红型终身寿险', params: ['term'] },
     { names: ['宏泰','宏泰世家','s03'], file: 'calculator-hongtai.html', label: '宏泰世家', category: '分红型终身寿险', params: ['term'] },
     { names: ['宏愿','宏愿人生','s02'], file: 'calculator-hongyuan.html', label: '宏愿人生', category: '分红型养老年金', params: ['term','annuityAge','annuityMode'] },
@@ -59,7 +58,6 @@
     { names: ['宏达','宏达人生','s34','s341'], file: 'calculator-hongda.html', label: '宏达人生', category: '分红型年金', params: ['term','ge'] },
     { names: ['盈满鑫','yingmanxin'], file: 'calculator-yingmanxin.html', label: '盈满鑫', category: '分红型两全', params: ['payMode','period'] },
     { names: ['华彩','华彩鎏金','s24'], file: 'calculator-huacai.html', label: '华彩鎏金', category: '分红型年金', params: ['term'] },
-    { names: ['宏坤','宏坤人生','s06'], file: 'calculator-hongkun.html', label: '宏坤人生', category: '分红型养老年金', params: ['term'] },
     { names: ['恒享','恒享人生','g23'], file: 'calculator-hengxiang.html', label: '恒享人生', category: '非分红型年金', params: ['term'] },
     { names: ['福盛','福盛世家','添翼版','g14'], file: 'calculator-fusheng.html', label: '福盛世家', category: '非分红型终身寿险', params: ['term'] }
   ];
@@ -132,14 +130,19 @@
         shakeInput();
         return;
       }
-      // 先识别已退市版本，避免按“宏安”简称误用普通版测算。
-      if (/宏安(?:世家)?安悦|hongananyue/i.test(raw.replace(/[\s·（）()【】「」_-]/g, ''))) {
-        showPlannerError('宏安世家安悦版已下架，不再提供新单测算。');
+      // 不让停售款按简称匹配到其他产品，宏坤安悦版与原版分开。
+      var key = raw.replace(/[\s·（）()【】「」_-]/g, '').toLowerCase();
+      if (/宏安|hongan/.test(key) || /\bS10\b/i.test(raw)) {
+        showPlannerError('宏安世家系列已下架，不再提供新单测算。');
+        return;
+      }
+      if (/宏坤|hongkun/.test(key) || /\bS06\b/i.test(raw)) {
+        showPlannerError(/安悦|anyue/.test(key) ? '宏坤人生安悦版暂未提供在线测算。' : '宏坤人生普通版已下架，不再提供新单测算。');
         return;
       }
       var result = parseInput(raw);
       if (!result.product) {
-        showPlannerError('无法识别产品名称，请使用：宏安/宏御/宏泰/宏愿/华彩/宏坤/恒享/福盛');
+        showPlannerError('无法识别产品名称，请使用：宏御/宏泰/宏愿/华彩/恒享/福盛');
         shakeInput();
         return;
       }
@@ -717,12 +720,6 @@
   }
 
   function copyWeChatText(product) {
-    // 宏安世家：使用固定短信文案
-    if (product.label === '宏安世家') {
-      var text = '【宏安世家】央企出品 固收 + 分红终身寿险\n✅ 保底年复利 1.75%，利益写入合同，终身锁定，不受利率波动影响\n✅ 年度盈余分红，演示利率 1.22%，可现金领取、可复利滚存增值\n✅ 终身身故保障 1.4-1.6 倍，额外赔付 1 倍特定公共交通意外身故金\n中央汇金、中国宝武钢铁双央企控股，3 笔投入、R2 低风险，长期资产稳健压舱石';
-      copyToClipboard(text);
-      return;
-    }
     // 读取页面当前填入的参数
     var age = document.getElementById('age');
     var premium = document.getElementById('premium');
